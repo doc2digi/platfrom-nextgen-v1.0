@@ -1,0 +1,9 @@
+spec I’ll use while checking the app:
+- platform admin: platform-wide owner. Can view, add, edit, publish, delete, manage users, organizations, lessons, analytics, billing/credits, and all resources across the platform.
+- organization admin: same practical power as superadmin, but only inside their organization.
+- organization cretor: can create/edit lessons, publish lessons, invite/add learners, and view lesson/learner performance for their organization.
+- organization learner: belongs to one organization account context, consumes organization credits where AI features are allowed, cannot also have a personal account using the same email, and can only see assigned lessons plus learner/watch mode.
+- individual creator: not part of an organization. Can create/edit/publish own lessons, invite/add individual learners, view own lesson/learner performance, and uses personal AI credits.
+- individual learner: not part of an organization. Can only see assigned individual lessons and learner/watch mode, and uses personal AI credits if learner-facing AI is allowed.
+- Email identity rule: one email cannot simultaneously be an organization learner and a separate personal account.
+- Analytics rule: admins/editors see performance only for resources in their scope.

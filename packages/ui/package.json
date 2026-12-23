@@ -1,0 +1,13 @@
+{
+  "name": "@cogverse/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./style.css",
+    "./brand": "./BrandLink.tsx"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

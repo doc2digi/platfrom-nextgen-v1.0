@@ -1,0 +1,11 @@
+{
+  "name": "@cogverse/runtime-video",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "exports": "./src/embed/index.ts",
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  }
+}

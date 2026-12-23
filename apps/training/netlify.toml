@@ -1,0 +1,29 @@
+[build]
+command = "npm run build -w @cogverse/training"
+publish = "apps/training/dist"
+functions = "apps/training/functions"
+[build.environment]
+NODE_VERSION = "24.16.0"
+[functions]
+node_bundler = "esbuild"
+external_node_modules = ["firebase-admin"]
+[[redirects]]
+from = "/__/auth/*"
+to = "https://vidinteract.firebaseapp.com/__/auth/:splat"
+status = 200
+force = true
+[[redirects]]
+from = "/api/training"
+to = "/.netlify/functions/api"
+status = 200
+force = true
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 200
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+Referrer-Policy = "no-referrer"
+X-Content-Type-Options = "nosniff"

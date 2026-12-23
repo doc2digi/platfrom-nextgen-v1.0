@@ -1,0 +1,6 @@
+{
+  "name": "@cogverse/website", "version":"1.0.0", "private":true, "type":"module",
+  "scripts":{"dev":"vite --host 0.0.0.0","build":"vite build","preview":"vite preview --host 0.0.0.0"},
+  "dependencies":{"react":"19.2.8","react-dom":"19.2.8"},
+  "devDependencies":{"vite":"^6.2.3","typescript":"^5.7.3","@types/react":"^19.0.0","@types/react-dom":"^19.0.0","@types/node":"^22.0.0"}
+}

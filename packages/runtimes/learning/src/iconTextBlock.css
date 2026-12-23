@@ -1,0 +1,29 @@
+.cv-icon-card {
+  min-width: 0;
+  height: 100%;
+  padding: clamp(13px, 2vw, 20px);
+  border: 1px solid #e6e2ed;
+  border-radius: 13px;
+  background: #fff;
+  color: #26213a;
+  overflow-wrap: anywhere;
+}
+.cv-icon-card-icon { display: block; flex: 0 0 auto; color: #6147a7; }
+.cv-icon-card-icon[data-color="blue"] { color: #2563ce; }
+.cv-icon-card-icon[data-color="teal"] { color: #078274; }
+.cv-icon-card-icon[data-color="gold"] { color: #97610e; }
+.cv-icon-card h3 { margin: 10px 0 4px; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.studio-learner-block .cv-icon-card-subtitle { margin: 6px 0; color: #5d586f; }
+.cv-icon-card-body { margin-top: 10px; }
+.cv-icon-card-body.has-divider { border-top: 1px solid #e6e2ed; padding-top: 11px; }
+.cv-icon-card-body p { margin: 0 0 6px; }
+.cv-icon-card-body :is(ul, ol) { margin: 0; padding-inline-start: 20px; }
+.cv-icon-card-body li + li { margin-top: 4px; }
+.cv-icon-card-body ul { list-style: disc; }
+.cv-icon-card-body ol { list-style: decimal; }
+.studio-student .studio-content-icon-text { padding: 0; border: 0; }
+.studio-student .cv-icon-card-body strong { display: inline; margin: 0; font-size: inherit; }
+.cv-icon-card .cv-icon-card-picker { display: flex; align-items: center; gap: 7px; }
+.cv-icon-card-picker select { min-width: 0; border: 1px solid #e6e2ed; border-radius: 5px; background: white; color: inherit; padding: 4px 6px; font-size: 12px; }
+.cv-icon-card .cv-icon-card-input { display: block; width: 100%; min-width: 0; margin-top: 5px; padding: 3px 5px; border: 0; background: transparent; color: inherit; font-size: 14px; }
+.cv-icon-card .cv-icon-card-title { margin-top: 8px; font-size: 18px; font-weight: 700; }

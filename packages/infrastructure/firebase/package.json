@@ -1,0 +1,9 @@
+{
+  "name": "@cogverse/firebase",
+  "private": true,
+  "type": "module",
+  "exports": "./index.ts",
+  "dependencies": {
+    "firebase": "^12.18.0"
+  }
+}

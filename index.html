@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6f3ee" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="VLearn Studio" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/pwa-icon-180.png" />
+    <style>
+      .vlearn-splash{position:relative;isolation:isolate;display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;overflow:hidden;box-sizing:border-box;padding:32px 24px;background:#f6f3ee;color:#25332b;font-family:Geist,system-ui,-apple-system,sans-serif;text-align:center}
+      .vlearn-splash__glow{position:absolute;z-index:-1;width:min(680px,140vw);height:min(680px,140vw);top:50%;left:50%;transform:translate(-50%,-55%);border-radius:50%;background:radial-gradient(circle,#f9e5d5 0%,#edf2e9 42%,transparent 70%)}
+      .vlearn-splash__content{position:relative;max-width:420px;width:100%;padding-bottom:40px}
+      .vlearn-splash__mark{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 30px;background:#fffaf5;border:1px solid #e8dfd1;border-radius:30px;box-shadow:0 16px 42px #25332b0c;transform:rotate(-6deg)}
+      .vlearn-splash__mark img{transform:rotate(6deg)}
+      .vlearn-splash__eyebrow{margin:0 0 13px;font-size:10px;letter-spacing:.18em;font-weight:800;color:#65816a}
+      .vlearn-splash__name{margin:0;font-size:clamp(44px,9vw,58px);line-height:1.05;font-weight:850;letter-spacing:-.055em}
+      .vlearn-splash__name span{display:block;margin-top:10px;font-size:15px;font-weight:650;letter-spacing:.22em;text-transform:uppercase;color:#db7041}
+      .vlearn-splash__tagline{margin:24px 0 0;font-size:14px;line-height:1.6;color:#7a867d}
+      .vlearn-splash__loader{height:3px;width:112px;overflow:hidden;border-radius:3px;margin:38px auto 14px;background:#dfe6d9}
+      .vlearn-splash__loader span{display:block;width:45%;height:100%;background:#e07844;border-radius:3px;animation:vlearn-startup 1.6s ease-in-out infinite}
+      .vlearn-splash__status{margin:0;font-size:11px;color:#77847a}
+      .vlearn-splash__footer{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:20px;right:20px;margin:0;font-size:11px;color:#8b968d}
+      @keyframes vlearn-startup{0%{transform:translateX(-120%)}100%{transform:translateX(340%)}}
+      @media(prefers-reduced-motion:reduce){.vlearn-splash__loader span{animation:none;transform:none;width:100%;background:#638268}}
+      @media(max-height:500px){.vlearn-splash{padding:24px}.vlearn-splash__mark{width:72px;height:72px;margin-bottom:12px}.vlearn-splash__mark img{width:52px;height:52px}.vlearn-splash__loader{margin-top:18px}.vlearn-splash__footer{display:none}.vlearn-splash__content{padding-bottom:0}}
+    </style>
+    <title>VLearn Studio</title>
+    <!-- Geist Font Family from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root">
+      <div class="vlearn-splash" role="status" aria-live="polite" aria-busy="true">
+        <div class="vlearn-splash__glow" aria-hidden="true"></div>
+        <div class="vlearn-splash__content">
+          <div class="vlearn-splash__mark"><img src="/vlearn-logo-icon.svg" alt="" width="72" height="72" /></div>
+          <p class="vlearn-splash__eyebrow">LEARNING, MADE INTERACTIVE</p>
+          <h1 class="vlearn-splash__name">VLearn<span>Studio</span></h1>
+          <p class="vlearn-splash__tagline">Watch. Explore. Understand.</p>
+          <div class="vlearn-splash__loader" aria-hidden="true"><span></span></div>
+          <p class="vlearn-splash__status">Loading VLearn Studio...</p>
+        </div>
+        <p class="vlearn-splash__footer">A little curiosity goes a long way.</p>
+      </div>
+    </div>
+    <script type="module" src="/apps/vlearn/src/main.tsx"></script>
+  </body>
+</html>

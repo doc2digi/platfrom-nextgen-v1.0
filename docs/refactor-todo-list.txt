@@ -1,0 +1,13 @@
+Best implementation order:
+Create mobile design system and app shell
+Add router and route-level state boundaries
+Build auth + landing
+Build creator home + project overview
+Build new project flow
+Build learner shell
+Build editor shell
+Build question editor
+Build AI generation
+Build billing/share/settings
+Complete E2E matrix
+Remove old app

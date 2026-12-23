@@ -1,0 +1,31 @@
+{
+  "score": 5,
+  "summary": "Scoped review of organization invitation authority: ownership/email and stale organization claims no longer grant tenant authority before acceptance. This is not a score for the entire ruleset. Server-controlled access/profile fields are trusted; browser tenant and roster mutations are denied.",
+  "findings": [
+    {
+      "check": "Authority Source",
+      "severity": "critical",
+      "issue": "Fixed: nominated administrator email previously granted tenant authority before acceptance.",
+      "recommendation": "Require active server-maintained membership/access; resolve effective role from the active roster."
+    },
+    {
+      "check": "The Update Bypass",
+      "severity": "major",
+      "issue": "Fixed: email-based tenant/roster client writes could bypass invitation activation.",
+      "recommendation": "Use authenticated server APIs for organization and membership mutations."
+    },
+    {
+      "check": "Field-Level vs. Identity-Level Security",
+      "severity": "major",
+      "issue": "Fixed for this boundary: administrator role requires active UID access plus server-owned profile scope/role matching the tenant.",
+      "recommendation": "Keep membership indices and profile authority fields non-writable by browsers."
+    },
+    {
+      "check": "Business Logic vs. Rules",
+      "severity": "minor",
+      "issue": "Accepted administrators can read tenant/roster; pending invitees use the minimal invitation API instead of direct tenant reads.",
+      "recommendation": "Validate both pending-denial and accepted-success paths with API and emulator tests."
+    }
+  ],
+  "validation": "TypeScript and production web/server build passed. Five Firestore emulator security tests passed. Twelve organization journey tests passed. Full Vitest run: 193/194 passed; unrelated transcript UI timeout passed in an isolated 18-test rerun."
+}

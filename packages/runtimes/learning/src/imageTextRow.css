@@ -1,0 +1,19 @@
+.cv-image-text-row {
+  display: grid;
+  grid-template-columns: clamp(64px, 16vw, 125px) minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.cv-image-text-row img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.studio-content-image-text .cv-image-text-row h3 { margin: 0 0 6px; }
+.studio-content-image-text .cv-image-text-row p:first-of-type { margin-top: 0; }
+.studio-content-image-text .cv-image-text-row strong { display: inline; margin: 0; font-size: inherit; }

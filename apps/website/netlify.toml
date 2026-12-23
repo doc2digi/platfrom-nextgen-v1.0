@@ -1,0 +1,5 @@
+[build]
+  command = "npm run build -w @cogverse/website"
+  publish = "apps/website/dist"
+[build.environment]
+  NODE_VERSION = "24.16.0"

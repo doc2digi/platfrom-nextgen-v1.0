@@ -1,0 +1,43 @@
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { expect, test } from 'vitest';
+import { LearnerAnalytics } from './LearnerAnalytics';
+import type { LearnerSession } from '../../../../../packages/domain/src/analytics/learnerAnalytics';
+const session:LearnerSession={sessionId:'s',deploymentId:'copy',projectId:'source',learnerId:'a',learnerName:'Asha',learnerEmail:'asha@example.com',lessonTitle:'Ratios',status:'In Progress',score:50,scoreFinal:false,timeSpentSeconds:120,lastActivityAt:Date.now(),watchPercent:50,requiredWatchPercent:90,earnedPoints:1,availablePoints:2,totalCheckpointCount:2,completedCheckpointCount:1,requiredCheckpointCount:2,requiredCheckpointsCompleted:1,checkpointProgress:[{id:'q1',title:'Ratio question',graded:true,points:1,completed:true,correct:false,attempts:1},{id:'q2',title:'Second question',graded:true,points:1,completed:false,attempts:0}]};
+const events=[{id:'wrong',sessionId:'s',projectId:'source',learnerId:'a',event:'completed',interactionId:'q1',attemptNumber:1,correct:false,recordedAt:1,revision:{question:'Ratio question',learnerAnswer:'Wrong answer',correctAnswer:'Right answer'}}];
+test('shows accurate learner progress, point allocation, checkpoint attention and answer history', () => {
+  render(<LearnerAnalytics sessions={[session]} events={events}/>);
+  const learner=screen.getByRole('heading',{name:'Asha'}).closest('details')!;
+  expect(learner).not.toHaveAttribute('open');
+  expect(learner).toHaveTextContent('0/1 lessons complete');
+  fireEvent.click(learner.querySelector('summary')!);
+  const lesson=screen.getByRole('heading',{name:'Ratios'}).closest('details')!;
+  expect(lesson).toHaveTextContent('Current score: 50%');
+  expect(lesson).toHaveTextContent('1/2 checkpoints complete');
+  fireEvent.click(lesson.querySelector('summary')!);
+  expect(screen.getByRole('progressbar',{name:'Video watched'})).toHaveAttribute('aria-valuenow','50');
+  const checkpoint=screen.getByText('Ratio question', {selector:'strong'}).closest('details')!;
+  expect(checkpoint).toHaveTextContent('Incorrect');
+  expect(checkpoint).toHaveTextContent('Graded: 1 points');
+  fireEvent.click(checkpoint.querySelector('summary')!);
+  expect(screen.getByText('Learner answer: Wrong answer')).toBeVisible();
+  expect(screen.getByText('Correct answer: Right answer')).toBeVisible();
+});
+test('filters inactive and struggling learners without hiding old unfinished sessions', () => {
+  render(<LearnerAnalytics sessions={[{...session,lastActivityAt:Date.now()-10*86400000},{...session,sessionId:'b',learnerId:'b',learnerName:'Ben',status:'Completed',lastActivityAt:Date.now(),checkpointProgress:[]}]} events={events}/>);
+  fireEvent.change(screen.getByRole('combobox',{name:'Learner status'}),{target:{value:'inactive'}});
+  expect(screen.getByRole('heading',{name:'Asha'})).toBeVisible();
+  expect(screen.queryByRole('heading',{name:'Ben'})).not.toBeInTheDocument();
+  fireEvent.change(screen.getByRole('combobox',{name:'Learner status'}),{target:{value:'attention'}});
+  expect(screen.getByRole('heading',{name:'Asha'})).toBeVisible();
+});
+test('paginates learners and preserves whole learner history when searching a lesson', () => {
+  const sessions=Array.from({length:21},(_,i)=>({...session,sessionId:`s-${i}`,learnerId:`l-${i}`,learnerName:`Learner ${String(i).padStart(2,'0')}`}));
+  const {rerender}=render(<LearnerAnalytics sessions={sessions} events={[]}/>);
+  expect(screen.getAllByRole('heading',{level:2})).toHaveLength(20);
+  fireEvent.click(screen.getByRole('button',{name:'Next learners'}));
+  expect(screen.getAllByRole('heading',{level:2})).toHaveLength(1);
+  rerender(<LearnerAnalytics key="search" sessions={[session,{...session,sessionId:'extra',projectId:'other',lessonTitle:'Fractions'}]} events={[]} query="Ratios"/>);
+  const learner=screen.getByRole('heading',{name:'Asha'}).closest('details')!;
+  fireEvent.click(learner.querySelector('summary')!);
+  expect(within(learner).getByRole('heading',{name:'Fractions'})).toBeVisible();
+});

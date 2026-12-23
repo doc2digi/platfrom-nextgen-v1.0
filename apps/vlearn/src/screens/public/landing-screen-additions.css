@@ -1,0 +1,91 @@
+/*
+  Append these to your existing landing-screen stylesheet.
+  They style the classes added in the updated LandingScreen.tsx and
+  are additive only — nothing here overrides your current rules.
+*/
+
+/* Player status label: quiet while playing, warm and solid once locked */
+.landing-screen__player-status {
+  font-weight: 700;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  transition: color 0.3s ease;
+}
+
+.landing-screen__player-status.is-active {
+  color: #fc7303;
+}
+
+/* Progress fill animates toward the checkpoint instead of snapping into place */
+.landing-screen__progress-fill {
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The checkpoint marker sits on the track and "arms" once the fill reaches it */
+.landing-screen__progress-track {
+  position: relative;
+}
+
+.landing-screen__progress-marker {
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(252, 115, 3, 0.35);
+  transform: translate(-50%, -50%) scale(1);
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.landing-screen__progress-marker.is-hit {
+  background: #fc7303;
+  box-shadow: 0 0 0 4px rgba(252, 115, 3, 0.18);
+  transform: translate(-50%, -50%) scale(1.3);
+}
+
+/* The single orchestrated reveal: the quiz locks the frame exactly when
+   playback reaches the checkpoint. Runs once, never loops. */
+.landing-screen__video-overlay--reveal {
+  animation: checkpointLock 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.landing-screen__video-overlay--reveal .landing-screen__quiz-card {
+  animation: checkpointCardIn 0.55s 0.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes checkpointLock {
+  from {
+    background: rgba(0, 0, 0, 0);
+  }
+  to {
+    background: rgba(0, 0, 0, 0.45);
+  }
+}
+
+@keyframes checkpointCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accessible keyboard focus, matched to the brand accent */
+.landing-screen a:focus-visible,
+.landing-screen button:focus-visible {
+  outline: 2px solid #fc7303;
+  outline-offset: 2px;
+}
+
+/* Respect reduced-motion preferences: skip straight to the locked state */
+@media (prefers-reduced-motion: reduce) {
+  .landing-screen__progress-fill,
+  .landing-screen__progress-marker,
+  .landing-screen__video-overlay--reveal,
+  .landing-screen__video-overlay--reveal .landing-screen__quiz-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}

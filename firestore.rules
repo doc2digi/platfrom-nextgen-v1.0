@@ -1,0 +1,220 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Shared account and billing contact data are only accessible through verified server APIs.
+    match /cogverseAccounts/{id} { allow read, write: if false; }
+    match /cogverseBillingCustomers/{id} { allow read, write: if false; }
+    match /cogverseAccountAudit/{id} { allow read, write: if false; }
+    match /ssoGrants/{id} { allow read, write: if false; }
+    // Helper function to check if user is signed in
+    function isSignedIn() {
+      return request.auth != null &&
+        request.auth.token.get('email_verified', false) == true &&
+        request.auth.token.get('firebase', {}).get('sign_in_provider', '') != 'password' &&
+        accountIsActive();
+    }
+
+    function tenantIsActive(orgId) {
+      return !exists(/databases/$(database)/documents/platformTenantControls/$(orgId)) ||
+        get(/databases/$(database)/documents/platformTenantControls/$(orgId)).data.get('status', 'active') != 'suspended';
+    }
+
+    function profileOrganizationIsActive(profile) {
+      let orgId = profile.get('orgId', '');
+      return profile.get('accountScope', '') != 'organization' || orgId == '' ||
+        (tenantIsActive(orgId) &&
+          (!exists(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)) ||
+           !(get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.get('status', '') in ['suspended', 'revoked'])));
+    }
+
+    function accountIsActive() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        (get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('accessStatus', 'active') != 'suspended' &&
+         profileOrganizationIsActive(get(/databases/$(database)/documents/users/$(request.auth.uid)).data));
+    }
+
+    // Helper function to check if user owns the document
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isOrganizationMember(orgId) {
+      return isSignedIn() &&
+        tenantIsActive(orgId) &&
+        exists(/databases/$(database)/documents/organizations/$(orgId)) &&
+        get(/databases/$(database)/documents/organizations/$(orgId)).data.get('archivedAt', null) == null &&
+        exists(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.status == 'active' &&
+        get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.get('orgId', '') == orgId
+      ;
+    }
+
+    function isOrganizationAdmin(orgId) {
+      return isOrganizationMember(orgId) &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('accountScope', '') == 'organization' &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('orgId', '') == orgId &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('accountRole', '') == 'organization_admin';
+    }
+    function canCreateVideoLesson() {
+      let profile = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      let role = profile.get('accountRole', '');
+      let orgId = profile.get('orgId', '');
+      return role == 'platform_admin' || (role == 'individual_creator' && profile.get('accountScope', 'individual') == 'individual') ||
+        (role in ['organization_creator', 'organization_admin'] && profile.get('accountScope', '') == 'organization' &&
+          orgId is string && orgId.size() > 0 &&
+          isOrganizationMember(orgId) &&
+          get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.role == role);
+    }
+
+    function isValidProject(data, projectId) {
+      return data.keys().hasAll([
+          'id', 'creatorId', 'title', 'description', 'videoUrl', 'videoType',
+          'duration', 'interactions', 'bookmarks', 'createdTimestamp', 'updatedTimestamp'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'creatorId', 'creatorEmail', 'folderId', 'templateMeta', 'title',
+          'description', 'longDescription', 'videoUrl', 'videoType', 'thumbnailUrl',
+          'aspectRatio', 'duration', 'playbackRestrictions', 'aiTutorEnabled',
+          'publishing', 'interactions', 'bookmarks', 'transcript', 'notes',
+          'personaTag', 'createdTimestamp', 'updatedTimestamp'
+        ]) &&
+        data.id == projectId && data.id is string && data.id.size() <= 160 &&
+        data.creatorId is string && data.creatorId.size() > 0 && data.creatorId.size() <= 128 &&
+        (!data.keys().hasAny(['creatorEmail']) || (data.creatorEmail is string && data.creatorEmail.size() <= 320)) &&
+        data.title is string && data.title.size() > 0 && data.title.size() <= 300 &&
+        data.description is string && data.description.size() <= 5000 &&
+        (!data.keys().hasAny(['longDescription']) || (data.longDescription is string && data.longDescription.size() <= 20000)) &&
+        data.videoUrl is string && data.videoUrl.size() <= 4096 &&
+        data.videoType in ['direct', 'youtube'] &&
+        data.duration is number && data.duration >= 0 && data.duration <= 86400 &&
+        data.interactions is list && data.interactions.size() <= 500 &&
+        data.bookmarks is list && data.bookmarks.size() <= 1000 &&
+        (!data.keys().hasAny(['transcript']) || (data.transcript is list && data.transcript.size() <= 20000)) &&
+        (!data.keys().hasAny(['notes']) || (data.notes is list && data.notes.size() <= 5000)) &&
+        data.createdTimestamp is number && data.createdTimestamp > 0 &&
+        data.updatedTimestamp is number && data.updatedTimestamp >= data.createdTimestamp;
+    }
+
+    function isValidLessonFolder(data, folderId) {
+      return data.keys().hasAll(['id', 'name', 'createdTimestamp', 'creatorId']) &&
+        data.keys().hasOnly(['id', 'name', 'createdTimestamp', 'creatorId']) &&
+        data.id == folderId && data.id is string && data.id.size() <= 160 &&
+        data.name is string && data.name.size() > 0 && data.name.size() <= 160 &&
+        data.creatorId is string && data.creatorId.size() > 0 && data.creatorId.size() <= 128 &&
+        data.createdTimestamp is number && data.createdTimestamp > 0;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      // Account identity, scope, role, credits, and subscription are all
+      // server-owned. This prevents a browser from assigning itself a role.
+      allow create: if false;
+      allow update: if (isOwner(userId) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['persona', 'onboardingCompleted']));
+      allow delete: if false;
+    }
+
+    // Projects Collection (Interactive Lessons)
+    match /projects/{projectId} {
+      // Authoring projects are private. Public runtime access should use immutable deployments.
+      allow read: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid
+      );
+      
+      // Direct browser writes are owner-only. Administrative project operations
+      // use authenticated server routes and the Admin SDK.
+      allow create: if isSignedIn() && canCreateVideoLesson() && (
+        (
+          request.resource.data.keys().hasAll(['creatorId']) &&
+          request.resource.data.creatorId == request.auth.uid
+        )
+      ) && isValidProject(request.resource.data, projectId);
+      
+      // creatorId is the single canonical ownership field and is immutable.
+      allow update: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid
+      ) && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'creatorId'
+      ]) && isValidProject(request.resource.data, projectId);
+      allow delete: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid
+      );
+    }
+
+    // Platform Project Templates
+    match /projectTemplates/{templateId} {
+      allow read: if isSignedIn() && resource.data.templateMeta.visibility == 'platform';
+      allow create, update, delete: if false;
+    }
+    match /lessonTemplateSubmissions/{submissionId} {
+      allow read, write: if false;
+    }
+
+    // Creator-owned lesson folders
+    match /lessonFolders/{folderId} {
+      allow read: if isSignedIn() && resource.data.creatorId == request.auth.uid;
+      allow create: if isSignedIn() && request.resource.data.creatorId == request.auth.uid && isValidLessonFolder(request.resource.data, folderId);
+      allow update: if isSignedIn() && resource.data.creatorId == request.auth.uid && request.resource.data.creatorId == resource.data.creatorId && isValidLessonFolder(request.resource.data, folderId);
+      allow delete: if isSignedIn() && resource.data.creatorId == request.auth.uid;
+    }
+
+    // Published learner activity is written by authenticated server routes only.
+    // Direct client reads are limited to the learner or lesson owner.
+    match /publishedVideoLearnerSessions/{sessionId} {
+      allow read: if isSignedIn() && (
+        resource.data.learnerId == request.auth.uid ||
+        resource.data.creatorId == request.auth.uid
+      );
+      allow write: if false;
+    }
+
+    match /publishedVideoLearnerAttempts/{attemptId} {
+      allow read: if isSignedIn() && (
+        resource.data.learnerId == request.auth.uid ||
+        resource.data.creatorId == request.auth.uid
+      );
+      allow write: if false;
+    }
+
+    match /certificationAssessmentAttempts/{attemptId} {
+      allow read: if isSignedIn() && (resource.data.learnerId == request.auth.uid || resource.data.creatorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /issuedCertificates/{certificateId} {
+      allow read: if isSignedIn() && (resource.data.learnerId == request.auth.uid || resource.data.creatorId == request.auth.uid);
+      allow write: if false;
+    }
+
+    // LMS & LTI Grade Integrations
+    match /lms_configs/{configId} {
+      allow read, write: if isSignedIn() && (
+        resource.data.creatorId == request.auth.uid ||
+        request.resource.data.creatorId == request.auth.uid
+      );
+    }
+
+    // Organization tenant profiles and rosters
+    match /organizations/{orgId} {
+      allow read: if isOrganizationMember(orgId) || isOrganizationAdmin(orgId);
+      // Provisioning and tenant changes use authenticated server APIs.
+      allow create, update, delete: if false;
+
+      match /members/{memberId} {
+        allow read: if isSignedIn() && (
+          (isOrganizationMember(orgId) && resource.data.email == request.auth.token.email) ||
+          isOrganizationAdmin(orgId)
+        );
+        allow write: if false;
+      }
+
+      // Server-maintained, UID-keyed membership index used by Firestore rules.
+      match /memberAccess/{uid} {
+        allow read: if isOwner(uid) || isOrganizationAdmin(orgId);
+        allow write: if false;
+      }
+    }
+  }
+}

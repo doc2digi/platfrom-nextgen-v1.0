@@ -1,0 +1,12 @@
+export const stages=['Discovery','Architecture','Foundations','AI integration','Development','Quality','Deployment','Demo'];
+export function text(v:unknown,max=500,required=true):string {if(typeof v!=='string'||v.trim().length>max||(required&&!v.trim()))throw new Error('Invalid text field');return v.trim();}
+export function choice<T extends string>(v:unknown,allowed:readonly T[]):T {if(!allowed.includes(v as T))throw new Error('Invalid option');return v as T;}
+export function integer(v:unknown,min:number,max:number):number {if(typeof v!=='number'||!Number.isSafeInteger(v)||v<min||v>max)throw new Error('Invalid number');return v;}
+export function id(v:unknown){const s=text(v,128);if(!/^[\w-]+$/.test(s))throw new Error('Invalid identifier');return s;}
+export function link(v:unknown){const s=text(v,1500,false);if(s&&new URL(s).protocol!=='https:')throw new Error('HTTPS links only');return s;}
+export function program(v:any){const kind=choice(v.kind,['training','internship']);const fee=integer(v.fee,0,1000000);if(kind==='internship'&&fee!==0)throw new Error('Internships must be fee-free');const deadline=text(v.deadline,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(deadline)||!Number.isFinite(Date.parse(deadline))||new Date(deadline).toISOString().slice(0,10)!==deadline)throw new Error('Invalid deadline');return {title:text(v.title,150),audience:choice(v.audience,['student','professional']),kind,fee,seats:integer(v.seats,1,500),weeks:integer(v.weeks,1,52),deadline,description:text(v.description,6000),outcomes:text(v.outcomes,3000),...(v.weeklyRoadmap!==undefined?{weeklyRoadmap:text(v.weeklyRoadmap,12000,false)}:{}),...(v.sampleChallenge!==undefined?{sampleChallenge:text(v.sampleChallenge,6000,false)}:{}),status:choice(v.status,['draft','published','closed'])};}
+export function open(p:any,now=new Date()){return p?.status==='published'&&p.deadline>=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(now);}
+export function admin(uid:string,claim:unknown,allowlist:string){return claim===true||allowlist.split(',').map(x=>x.trim()).includes(uid);}
+
+export function trainingRole(uid:string,role:unknown,allowlist:string){return role==='admin'||allowlist.split(',').map(x=>x.trim()).filter(Boolean).includes(uid)?'admin':'participant';}
+export function profileFields(v:any){return {name:text(v.name,150),audience:choice(v.audience,['student','professional']),background:text(v.background,500,false),portfolio:link(v.portfolio||'')};}

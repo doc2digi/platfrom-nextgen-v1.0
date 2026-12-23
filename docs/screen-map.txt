@@ -1,0 +1,89 @@
+apps/vlearn/src/screens/public/LandingScreen.tsx
+  Marketing, pricing, CTA, persona preview
+
+apps/vlearn/src/screens/public/AuthWelcomeScreen.tsx
+  Entry choice screen
+
+apps/vlearn/src/screens/public/SignInScreen.tsx
+  Email/social sign-in
+
+apps/vlearn/src/screens/public/RegisterScreen.tsx
+  Account creation
+
+apps/vlearn/src/screens/public/PersonaSelectScreen.tsx
+  Persona assignment
+
+apps/vlearn/src/screens/public/DemoAccessScreen.tsx
+  Quick demo login
+
+apps/vlearn/src/screens/creator/HomeScreen.tsx
+  Greeting, resume, templates, credits snapshot
+
+apps/vlearn/src/screens/creator/ProjectsScreen.tsx
+  Searchable project list
+
+apps/vlearn/src/screens/creator/NewProjectSourceScreen.tsx
+  YouTube/upload selection
+
+apps/vlearn/src/screens/creator/NewProjectDetailsScreen.tsx
+  Title, description, thumbnail
+
+apps/vlearn/src/screens/creator/NewProjectProcessingScreen.tsx
+  Upload/transcript/progress state
+
+apps/vlearn/src/screens/creator/NewProjectSuccessScreen.tsx
+  Success handoff
+
+apps/vlearn/src/screens/creator/ProjectOverviewScreen.tsx
+  Summary, status, launch points
+
+apps/vlearn/src/screens/creator/EditorTimelineScreen.tsx
+  Video + timeline + marker actions
+
+apps/vlearn/src/screens/creator/EditorQuestionsScreen.tsx
+  Questions list management
+
+apps/vlearn/src/screens/creator/EditorChaptersScreen.tsx
+  Chapters list management
+
+apps/vlearn/src/screens/creator/EditorNotesScreen.tsx
+  Notes list management
+
+apps/vlearn/src/screens/creator/QuestionEditorScreen.tsx
+  Full-screen question form
+
+apps/vlearn/src/screens/creator/AIGenerationSetupScreen.tsx
+  Configure AI generation
+
+apps/vlearn/src/screens/creator/AIGenerationReviewScreen.tsx
+  Review and approve generated output
+
+apps/vlearn/src/screens/creator/ShareExportScreen.tsx
+  Share link, embed, publish state
+
+apps/vlearn/src/screens/learner/LearnerOverviewScreen.tsx
+  Video-first learner shell
+
+apps/vlearn/src/screens/learner/LearnerTranscriptScreen.tsx
+  Transcript with seek
+
+apps/vlearn/src/screens/learner/LearnerNotesScreen.tsx
+  Learner notes
+
+apps/vlearn/src/screens/learner/LearnerChaptersScreen.tsx
+  Chapter navigation
+
+apps/vlearn/src/screens/learner/AskAITutorScreen.tsx
+  AI tutor conversation
+
+apps/vlearn/src/screens/learner/LearnerSummaryScreen.tsx
+  Completion summary and retry
+
+apps/vlearn/src/screens/account/AccountScreen.tsx
+  Profile and persona
+
+packages/ui/billing/CreditsBillingScreen.tsx
+  Credits balance, purchase, history
+
+apps/vlearn/src/screens/account/SettingsScreen.tsx
+  Theme, playback, accessibility

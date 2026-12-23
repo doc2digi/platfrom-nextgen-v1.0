@@ -1,0 +1,25 @@
+{
+  "score": 5,
+  "summary": "Scoped review of persisted account and tenant suspension enforcement, not an assessment of the entire ruleset. Existing tokens cannot override server-owned suspension state; reactivation restores access without requiring a new identity.",
+  "findings": [
+    {
+      "check": "Authority Source",
+      "severity": "critical",
+      "issue": "Fixed: valid pre-suspension tokens previously remained authoritative without checking current account or tenant status.",
+      "recommendation": "Read persisted profile, membership access, and tenant control state before authorizing requests."
+    },
+    {
+      "check": "The Update Bypass",
+      "severity": "major",
+      "issue": "Fixed for this boundary: direct database access now checks persisted suspension; browsers cannot update accessStatus, tenant controls, or membership authority to reactivate themselves.",
+      "recommendation": "Keep suspension/reactivation mutations in platform APIs."
+    },
+    {
+      "check": "Business Logic vs. Rules",
+      "severity": "minor",
+      "issue": "Pending invitees can authenticate to accept; explicit suspended/revoked membership is denied rather than falling back to personal scope. Platform management can recover suspended tenants.",
+      "recommendation": "Keep regression coverage for pending invitations, reactivation, existing tokens, and lookup failures."
+    }
+  ],
+  "validation": "Eight server suspension tests and six Firestore emulator tests passed. See USER_JOURNEY_GUIDE.md for final application validation."
+}

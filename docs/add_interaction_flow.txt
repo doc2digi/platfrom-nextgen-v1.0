@@ -1,0 +1,146 @@
+The Add Interaction experience should become a focused creation workspace, not just a form modal.
+
+**Recommended flow**
+
+1. User taps `Add interaction`.
+2. A creation panel opens with two clear paths:
+   - `Generate with AI`
+   - `Create manually`
+3. AI generation offers:
+   - `Generate recommended interactions` for the whole video
+   - `Generate at current timestamp` for the current video position
+4. AI shows a preview and explanation before saving anything.
+5. The creator can accept, edit, regenerate, duplicate, or discard each suggestion.
+6. Accepted interactions return to the editor timeline and interaction list.
+
+**Add Interaction screen**
+
+The first screen should show:
+
+- Current video thumbnail and timestamp
+- Interaction type selector:
+  - Quiz
+  - Fill in the Blank
+  - True/False
+  - Pop-up Note
+  - Hotspot
+  - AI Tutor
+  - Code Sandbox
+  - Sticky Note
+- Two prominent actions:
+  - `Generate with AI`
+  - `Create manually`
+- Small helper text explaining that every AI result remains editable
+- Credit estimate before generation
+
+For mobile, this should be a full-screen sheet or page rather than a cramped modal. For desktop, it can be a large centered panel or right-side creation drawer.
+
+**AI generation experience**
+
+For whole-video generation, the creator should be able to configure:
+
+- What to generate: quizzes, summaries, key concepts, AI tutor moments, chapters
+- Difficulty: beginner, intermediate, advanced
+- Number of interactions
+- Interaction density: light, balanced, intensive
+- Whether interactions pause the video
+- Whether AI should avoid existing timestamps
+- Whether generated interactions should be automatically distributed across chapters
+
+A useful default could be:
+
+> Balanced learning experience  
+> 5 to 8 interactions  
+> Mix of quiz, key concept, and AI tutor moments  
+> Pause video at questions
+
+**Generation progress**
+
+The progress screen should feel intelligent and transparent:
+
+- Analyze transcript
+- Detect important concepts
+- Recommend timestamps
+- Draft interactions
+- Review generated results
+
+It should show meaningful progress rather than only a spinner. The creator should be able to cancel safely.
+
+**AI results review**
+
+This is the most important screen. Each generated interaction should show:
+
+- Timestamp
+- Interaction type
+- Question or content
+- Why it was recommended
+- Difficulty
+- Expected learner goal
+- Edit button
+- Regenerate button
+- Approve/reject control
+
+The creator should be able to:
+
+- Approve all
+- Approve selected
+- Edit individually
+- Regenerate one result
+- Change its type
+- Move its timestamp
+- Delete it
+- Preview it as a learner
+
+I recommend not automatically inserting AI results directly into the lesson. A review step protects the creator’s content quality and builds trust.
+
+**Manual editing**
+
+Manual editing should use the same editor for both human-created and AI-generated interactions. The form should support:
+
+- Timestamp
+- Pause video
+- Display duration
+- Title or header
+- Question/content
+- Answer options
+- Correct answer
+- Explanation or feedback
+- Learner retry behavior
+- Adaptive rewind after incorrect answers
+- Position and display style where relevant
+
+AI should be available inside the editor as contextual actions:
+
+- `Improve wording`
+- `Make easier`
+- `Make harder`
+- `Generate answer choices`
+- `Add explanation`
+- `Suggest feedback`
+- `Regenerate`
+- `Check quality`
+
+**Important missing considerations**
+
+- **Credit confirmation:** show estimated credits before expensive AI generation.
+- **Undo:** allow the creator to undo a full AI generation batch.
+- **Duplicate prevention:** detect similar questions and nearby timestamps.
+- **Transcript dependency:** explain what happens when the video has no transcript yet.
+- **Long videos:** generate by chapter or section instead of processing everything at once.
+- **Quality warnings:** flag ambiguous questions, multiple possible answers, missing correct answers, or unsupported code.
+- **Autosave state:** clearly show Draft, Saved, and Unsaved Changes.
+- **Preview mode:** let creators experience an interaction exactly as a learner will.
+- **Accessibility:** ensure color is not the only way to distinguish interaction types.
+- **Mobile navigation:** use a step-based flow so the creator does not lose context while editing.
+
+My recommended screen sequence is:
+
+1. Add Interaction chooser
+2. AI generation setup
+3. AI generation progress
+4. AI results review
+5. Individual interaction editor
+6. Learner preview
+7. Return to editor with saved interaction
+
+The best next image to generate would be **Screen 1: Add Interaction chooser**, because it establishes the entry point for both AI and manual creation. After that, we can design the AI generation setup screen.

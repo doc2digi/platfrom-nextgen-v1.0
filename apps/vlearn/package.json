@@ -1,0 +1,17 @@
+{
+  "name": "@cogverse/vlearn",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "cd ../.. && vite build --config apps/vlearn/vite.config.ts",
+    "dev": "cd ../.. && npm run dev"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "@cogverse/firebase": "*",
+    "@cogverse/auth-client": "*",
+    "@cogverse/types": "*",
+    "vite": "^6.2.3"
+  }
+}

@@ -1,0 +1,37 @@
+import type { StructuredInteraction } from '../../../../../../../packages/domain/src/project/structuredInteractions';
+import { generateId } from '../../../../../../../packages/domain/src/shared/helpers';
+import { useState } from 'react';
+
+export type StructuredDraft = Pick<StructuredInteraction, 'prompt' | 'items' | 'targets' | 'explanation'>;
+export const structuredDraft = (value: StructuredInteraction): StructuredDraft => structuredClone({prompt:value.prompt,items:value.items,targets:value.targets,explanation:value.explanation});
+export const emptyStructuredDraft = (): StructuredDraft => ({prompt:'', items:[{id:generateId('item'),text:''},{id:generateId('item'),text:''}], targets:[{id:generateId('target'),text:'',x:30,y:40},{id:generateId('target'),text:'',x:70,y:60}], explanation:''});
+const field = 'w-full min-h-11 rounded-xl border border-slate-300 bg-white p-2 text-base';
+const button = 'min-h-11 rounded-lg border border-slate-300 px-3 text-sm disabled:opacity-40';
+
+export function StructuredInteractionEditor({type,value,onChange,imageUrl}:{type:StructuredInteraction['type'];value:StructuredDraft;onChange:(value:StructuredDraft)=>void;imageUrl?:string}) {
+  const ordering=type === 'ordering';
+  const diagram=type === 'diagram-labeling';
+  const updateItem=(index:number,patch:Partial<StructuredDraft['items'][number]>)=>onChange({...value,items:value.items.map((item,i)=>i===index?{...item,...patch}:item)});
+  const move=(index:number,offset:number)=>{const items=[...value.items];[items[index],items[index+offset]]=[items[index+offset],items[index]];onChange({...value,items});};
+  return <section className="space-y-4 rounded-2xl border border-slate-200 p-4">
+    <label className="block space-y-1 font-semibold">Activity prompt<textarea className={field} maxLength={1000} value={value.prompt} onChange={event=>onChange({...value,prompt:event.target.value})} /></label>
+    <p className="text-sm text-slate-600">{ordering?'Enter steps in the correct order. Learners receive a shuffled list and move steps with buttons.':diagram?'Describe each numbered target by its location, without revealing the correct label. Use the placement button or coordinates to position it.':'Create targets first, then assign each item to its correct target. Learners receive shuffled choices.'}</p>
+    {!ordering && <fieldset className="space-y-3"><legend className="font-bold">{type==='categorization'?'Categories':diagram?'Diagram targets':'Matching answers'}</legend>{value.targets.map((target,index)=><div key={target.id} className="space-y-2 rounded-xl bg-slate-50 p-3">
+      <label className="block">{diagram?`Target ${index+1} location description`:`Target ${index+1}`}<input className={field} maxLength={300} value={target.text} onChange={event=>onChange({...value,targets:value.targets.map(row=>row.id===target.id?{...row,text:event.target.value}:row)})} /></label>
+      {diagram && <div className="flex flex-wrap gap-2">{(['x','y'] as const).map(axis=><label key={axis}>{axis.toUpperCase()} %<input aria-label={`Target ${index+1} ${axis}`} className={`${field} max-w-24`} type="number" min={0} max={100} value={target[axis]??50} onChange={event=>onChange({...value,targets:value.targets.map(row=>row.id===target.id?{...row,[axis]:event.target.value === '' ? NaN : Number(event.target.value)}:row)})} /></label>)}</div>}
+      <button type="button" className={button} disabled={value.targets.length<=2} onClick={()=>onChange({...value,targets:value.targets.filter(row=>row.id!==target.id),items:value.items.map(item=>item.targetId===target.id?{...item,targetId:undefined}:item)})}>Remove target {index+1}</button>
+    </div>)}<button type="button" className={button} disabled={value.targets.length>=8} onClick={()=>onChange({...value,targets:[...value.targets,{id:generateId('target'),text:'',x:50,y:50}]})}>Add target</button></fieldset>}
+    {diagram && imageUrl && <DiagramPlacement value={value} onChange={onChange} imageUrl={imageUrl} />}
+    <fieldset className="space-y-3"><legend className="font-bold">{ordering?'Steps in correct order':diagram?'Labels':'Items to assign'}</legend>{value.items.map((item,index)=><div key={item.id} className="space-y-2 rounded-xl border border-slate-200 p-3">
+      <label className="block">{ordering?'Step':diagram?'Label':'Item'} {index+1}<input className={field} maxLength={300} value={item.text} onChange={event=>updateItem(index,{text:event.target.value})} /></label>
+      {!ordering && <label className="block">Correct target for item {index+1}<select className={field} value={item.targetId||''} onChange={event=>updateItem(index,{targetId:event.target.value})}><option value="">Choose correct target</option>{value.targets.map((target,i)=><option key={target.id} value={target.id}>{diagram?`${i+1}. `:''}{target.text||`Target ${i+1}`}</option>)}</select></label>}
+      <div className="flex flex-wrap gap-2">{ordering && <><button type="button" className={button} disabled={index===0} onClick={()=>move(index,-1)} aria-label={`Move step ${index+1} up`}>Move up</button><button type="button" className={button} disabled={index===value.items.length-1} onClick={()=>move(index,1)} aria-label={`Move step ${index+1} down`}>Move down</button></>}<button type="button" className={button} disabled={value.items.length<=2} onClick={()=>onChange({...value,items:value.items.filter(row=>row.id!==item.id)})}>Remove item {index+1}</button></div>
+    </div>)}<button type="button" className={button} disabled={value.items.length>=8} onClick={()=>onChange({...value,items:[...value.items,{id:generateId('item'),text:''}]})}>Add {ordering?'step':'item'}</button></fieldset>
+    <label className="block">Explanation after submission<textarea className={field} maxLength={2000} value={value.explanation||''} onChange={event=>onChange({...value,explanation:event.target.value})} /></label>
+  </section>;
+}
+
+function DiagramPlacement({value,onChange,imageUrl}:{value:StructuredDraft;onChange:(value:StructuredDraft)=>void;imageUrl:string}) {
+  const [selected,setSelected]=useState('');
+  return <div className="space-y-2"><label className="block">Target to position<select className={field} value={selected} onChange={event=>setSelected(event.target.value)}><option value="">Select target, then tap image</option>{value.targets.map((target,index)=><option key={target.id} value={target.id}>{index+1}. {target.text||'Unnamed target'}</option>)}</select></label><p className="text-xs text-slate-600">Tap the image to position the selected target. The coordinate fields above also work with a keyboard.</p><div className="relative" onClick={event=>{if(!selected)return;const rect=event.currentTarget.getBoundingClientRect();if(!rect.width||!rect.height)return;onChange({...value,targets:value.targets.map(target=>target.id===selected?{...target,x:Math.round(Math.max(0,Math.min(100,(event.clientX-rect.left)/rect.width*100))),y:Math.round(Math.max(0,Math.min(100,(event.clientY-rect.top)/rect.height*100)))}:target)});}}><img src={imageUrl} alt="Diagram target placement preview" className="w-full rounded-xl" referrerPolicy="no-referrer" />{value.targets.map((target,index)=><span key={target.id} className="pointer-events-none absolute flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-orange-600 font-bold text-white" style={{left:`${Math.max(4,Math.min(96,target.x??50))}%`,top:`${Math.max(4,Math.min(96,target.y??50))}%`}}>{index+1}</span>)}</div></div>;
+}

@@ -1,0 +1,5 @@
+firebase-functions>=0.4,<1
+firebase-admin>=6.6,<8
+google-cloud-firestore>=2.19,<3
+litellm>=1.75,<2
+pydantic>=2.10,<3

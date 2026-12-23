@@ -1,0 +1,168 @@
+{
+  "title": "Self-attention · Context in motion",
+  "scenes": [
+    {
+      "title": "Tokens",
+      "description": "Each token starts with an input representation.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "t",
+          "type": "TokenSequence",
+          "x": 45,
+          "y": 130,
+          "w": 550,
+          "h": 50,
+          "labels": [
+            "The",
+            "cat",
+            "drank",
+            "milk"
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Q K V",
+      "description": "Learned projections create query, key and value vectors. Values are illustrative.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "q",
+          "type": "Vector",
+          "x": 25,
+          "y": 110,
+          "w": 185,
+          "h": 100,
+          "text": "Query",
+          "values": [
+            0.3,
+            1
+          ]
+        },
+        {
+          "id": "k",
+          "type": "Vector",
+          "x": 225,
+          "y": 110,
+          "w": 185,
+          "h": 100,
+          "text": "Key",
+          "values": [
+            0.5,
+            0.8
+          ],
+          "fill": "#fbbf24"
+        },
+        {
+          "id": "v",
+          "type": "Vector",
+          "x": 425,
+          "y": 110,
+          "w": 185,
+          "h": 100,
+          "text": "Value",
+          "values": [
+            0.2,
+            0.9
+          ],
+          "fill": "#34d399"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Attention weights",
+      "description": "A causal mask prevents attention to future tokens. Each row sums to one; weights are illustrative.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "m",
+          "type": "AttentionMatrix",
+          "x": 120,
+          "y": 25,
+          "w": 400,
+          "h": 310,
+          "labels": [
+            "The",
+            "cat",
+            "drank",
+            "milk"
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0.3,
+            0.7,
+            0,
+            0,
+            0.1,
+            0.4,
+            0.5,
+            0,
+            0.1,
+            0.2,
+            0.4,
+            0.3
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Weighted values",
+      "description": "The attention output is the weighted sum of value vectors.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "b",
+          "type": "BarChart",
+          "x": 25,
+          "y": 85,
+          "w": 280,
+          "h": 190,
+          "labels": [
+            "The",
+            "cat",
+            "drank",
+            "milk"
+          ],
+          "values": [
+            0.1,
+            0.2,
+            0.4,
+            0.3
+          ]
+        },
+        {
+          "id": "f",
+          "type": "DataFlow",
+          "x": 305,
+          "y": 180,
+          "w": 0,
+          "h": 0,
+          "x2": 370,
+          "y2": 180
+        },
+        {
+          "id": "v",
+          "type": "Vector",
+          "x": 370,
+          "y": 120,
+          "w": 240,
+          "h": 100,
+          "text": "Contextual output",
+          "values": [
+            0.42,
+            0.67
+          ],
+          "fill": "#34d399"
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

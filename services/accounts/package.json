@@ -1,0 +1,7 @@
+{
+  "name": "@cogverse/accounts",
+  "private": true,
+  "type": "module",
+  "exports": "./store.ts",
+  "dependencies": { "firebase-admin": "13.5.0", "@cogverse/types": "*" }
+}

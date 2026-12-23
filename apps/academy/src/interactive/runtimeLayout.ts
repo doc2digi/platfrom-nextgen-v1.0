@@ -1,0 +1,2 @@
+import type {Definition,Placement} from './engine';
+export const placement=(d:Definition,i:number):Placement=>d.components[i].placement??{column:1,row:1+d.components.slice(0,i).reduce((sum,c)=>sum+(['canvas','scatter','vector','python-lab','python-code','bar','matrix','table'].includes(c.type)?6:3),0),width:12,height:['canvas','scatter','vector','python-lab','python-code','bar','matrix','table'].includes(d.components[i].type)?6:3};

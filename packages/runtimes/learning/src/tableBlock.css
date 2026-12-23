@@ -1,0 +1,43 @@
+.cv-table-scroll, .cv-visual-paragraph .tableWrapper { width: 100%; max-width: 100%; overflow-x: auto; }
+.cv-write-block .cv-simple-table, .studio-student .cv-simple-table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #28233c;
+  font-size: 14px;
+  text-align: start;
+}
+.cv-simple-table th, .cv-simple-table td {
+  border-bottom: 1px solid #eae6f0;
+  padding: 10px 12px;
+  vertical-align: top;
+  text-align: start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.cv-simple-table th { font-weight: 700; background: #f8f6fb; }
+.cv-simple-table tbody tr:last-child td { border-bottom: 0; }
+.cv-table-editor { padding: 4px; }
+.cv-table-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.cv-table-controls button { border: 1px solid #e6e0ee; border-radius: 6px; padding: 5px 8px; background: white; color: #514477; font-size: 12px; }
+.cv-table-controls button:disabled { opacity: .45; cursor: default; }
+.cv-table-controls button:hover:enabled { background: #f5f0fa; }
+.cv-table-editor .cv-table-scroll { border: 1px solid #eae6f0; border-radius: 8px; }
+.cv-table-editor th, .cv-table-editor td { padding: 0; border-inline-end: 1px solid #eae6f0; }
+.cv-table-editor :is(th, td):last-child { border-inline-end: 0; }
+.cv-table-editor textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  padding: 8px;
+  resize: none;
+  field-sizing: content;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  box-sizing: border-box;
+}
+.cv-table-editor textarea:focus { outline: 2px solid #8c75cb; outline-offset: -2px; background: #fbf9ff; }

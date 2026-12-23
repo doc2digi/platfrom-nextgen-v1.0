@@ -1,0 +1,26 @@
+{
+  "name": "@cogverse/training",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5176",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test src/policy.test.ts"
+  },
+  "dependencies": {
+    "@cogverse/firebase": "*",
+    "firebase": "^12.18.0",
+    "firebase-admin": "^13.5.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "lucide-react": "^0.546.0",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.3",
+    "@vitejs/plugin-react": "^5.0.4",
+    "typescript": "~5.8.2"
+  }
+}

@@ -1,0 +1,21 @@
+node_modules/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+.playwright/
+.DS_Store
+*.log
+.env*
+!.env.example
+vidinteract-service-account.json
+
+# Local Netlify folder
+.netlify
+
+# Generated previews and local build caches
+.artifacts/
+tmp/
+output/
+.firebase/

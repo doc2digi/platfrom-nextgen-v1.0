@@ -1,0 +1,112 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified == true && activeAccount();
+    }
+    function profile() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function activeAccount() {
+      return !exists(/databases/$(database)/documents/users/$(request.auth.uid)) ||
+        (profile().get('accessStatus', 'active') != 'suspended' && activeOrganization());
+    }
+    function activeOrganization() {
+      let data = profile();
+      let orgId = data.get('orgId', '');
+      return data.get('accountScope', 'individual') != 'organization' ||
+        (orgId is string && orgId.size() > 0 &&
+          exists(/databases/$(database)/documents/organizations/$(orgId)) &&
+          get(/databases/$(database)/documents/organizations/$(orgId)).data.get('archivedAt', null) == null &&
+          (!exists(/databases/$(database)/documents/platformTenantControls/$(orgId)) ||
+            get(/databases/$(database)/documents/platformTenantControls/$(orgId)).data.get('status', 'active') != 'suspended') &&
+          get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.status == 'active' &&
+          get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.orgId == orgId &&
+          get(/databases/$(database)/documents/organizations/$(orgId)/memberAccess/$(request.auth.uid)).data.role == data.accountRole);
+    }
+    function author(uid) {
+      return owner(uid) && profile().get('accountRole', 'individual_learner') in
+        ['platform_admin', 'organization_admin', 'organization_creator', 'individual_creator'];
+    }
+    function validId(value) {
+      return value is string && value.matches('^[a-zA-Z0-9_-]{1,128}$');
+    }
+    function coursePath(uid, courseId) {
+      return /databases/$(database)/documents/studioAuthors/$(uid)/courses/$(courseId);
+    }
+    function text(value, maximum) {
+      return value is string && value.size() <= maximum;
+    }
+    function validCourse(data, uid, courseId) {
+      return validId(courseId) &&
+        data.keys().hasOnly(['title', 'description', 'board', 'grade', 'subject', 'language',
+          'objectives', 'archived', 'status', 'version', 'revision', 'schemaVersion', 'ownerUid', 'createdAt', 'updatedAt']) &&
+        data.ownerUid == uid && data.schemaVersion == 2 && data.status == 'draft' &&
+        text(data.title, 180) && data.title.matches('.*\\S.*') && text(data.description, 5000) &&
+        text(data.board, 120) && text(data.grade, 120) && text(data.subject, 120) && text(data.language, 120) &&
+        data.objectives is list && data.objectives.size() <= 100 && data.archived is bool &&
+        data.version is int && data.version >= 1 && data.revision is int && data.revision > 0 &&
+        data.createdAt is timestamp && data.updatedAt == request.time;
+    }
+    function validNode(data, uid, nodeId) {
+      return validId(nodeId) && validId(data.parentId) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'parentId', 'kind', 'title', 'description',
+          'position', 'objectiveIds', 'blocks', 'createdAt', 'updatedAt', 'schemaVersion', 'icon', 'cover', 'learningObjectives']) &&
+        data.id == nodeId && data.ownerUid == uid && data.schemaVersion == 2 &&
+        data.kind in ['module', 'topic', 'section', 'page'] &&
+        text(data.title, 240) && text(data.description, 5000) &&
+        (!('icon' in data) || (data.kind == 'page' && text(data.icon, 16))) &&
+        (!('cover' in data) || (data.kind == 'page' && text(data.cover, 2048) &&
+          (data.cover in ['dawn', 'coast', 'meadow'] || data.cover.matches('^https://.+$')))) &&
+        data.position is int && data.position >= 0 &&
+        data.objectiveIds is list && data.objectiveIds.size() <= 100 && data.blocks is list &&
+        (!('learningObjectives' in data) || validLearningObjectives(data.learningObjectives)) &&
+        data.blocks.size() <= (data.kind == 'page' ? 100 : 0) &&
+        data.createdAt is int && data.updatedAt is int && data.updatedAt >= data.createdAt;
+    }
+    function validLearningObjectives(values) {
+      return values is list && values.size() <= 5 &&
+        (values.size() < 1 || text(values[0], 300)) &&
+        (values.size() < 2 || text(values[1], 300)) &&
+        (values.size() < 3 || text(values[2], 300)) &&
+        (values.size() < 4 || text(values[3], 300)) &&
+        (values.size() < 5 || text(values[4], 300));
+    }
+    function validParent(data, uid, courseId) {
+      let parent = /databases/$(database)/documents/studioAuthors/$(uid)/courses/$(courseId)/nodes/$(data.parentId);
+      return data.kind == 'module' ? data.parentId == courseId :
+        getAfter(parent).data.kind == {'topic': 'module', 'section': 'topic', 'page': 'section'}[data.kind];
+    }
+    function draftWrite(uid, courseId) {
+      let next = getAfter(coursePath(uid, courseId)).data;
+      return author(uid) && next.ownerUid == uid && next.status == 'draft' &&
+        next.schemaVersion == 2 && next.updatedAt == request.time;
+    }
+    match /academyLearningAssets/{id} { allow read, write: if false; match /{document=**} { allow read, write: if false; } }
+    match /academyLearningJourneys/{id} { allow read, write: if false; match /{document=**} { allow read, write: if false; } }
+    match /academyCapsules/{id} { allow read, write: if false; match /{document=**} { allow read, write: if false; } }
+    match /users/{uid} {
+      allow get: if owner(uid);
+    }
+    match /studioAuthors/{uid}/courses/{courseId} {
+      allow read: if author(uid);
+      allow create: if author(uid) && validCourse(request.resource.data, uid, courseId) &&
+        request.resource.data.revision == 1 && request.resource.data.version == 1 &&
+        request.resource.data.createdAt == request.time;
+      allow update: if author(uid) && resource.data.schemaVersion == 2 && resource.data.ownerUid == uid && resource.data.status == 'draft' &&
+        validCourse(request.resource.data, uid, courseId) &&
+        request.resource.data.version == resource.data.version &&
+        request.resource.data.createdAt == resource.data.get('createdAt', request.time) &&
+        request.resource.data.revision == resource.data.revision + 1;
+      match /nodes/{nodeId} {
+        allow read: if author(uid);
+        allow create: if draftWrite(uid, courseId) && validNode(request.resource.data, uid, nodeId) &&
+          validParent(request.resource.data, uid, courseId);
+        allow update: if draftWrite(uid, courseId) && validNode(request.resource.data, uid, nodeId) &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt', 'ownerUid', 'kind']) &&
+          (request.resource.data.parentId == resource.data.parentId || validParent(request.resource.data, uid, courseId));
+        allow delete: if draftWrite(uid, courseId);
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "@cogverse/runtime-simulation",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "exports": "./src/genericActivityModel.ts",
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "lucide-react": "^0.546.0"
+  }
+}

@@ -1,0 +1,20 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { expect, test, vi } from 'vitest';
+import { InteractionRenderer } from '../interactions/InteractionRenderer';
+vi.mock('../../../../../../../../packages/legacy-shared/src/app/providers/AuthProvider', () => ({ useAuth: () => ({ user: { getIdToken: async () => 'token' } }) }));
+vi.mock('../../../../../../../../packages/legacy-shared/src/app/providers/RouterProvider', () => ({ useRouter: () => ({ navigate: vi.fn() }) }));
+vi.mock('../../../../../../../../packages/infrastructure/src/client/aiAppCheck', () => ({ aiAppCheckHeaders: async () => ({}) }));
+test('failed AI keeps the answer and can submit pending review without a grade', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({ ok: false, json: async () => ({ error: 'AI unavailable' }) });
+  vi.stubGlobal('fetch', fetchMock);
+  const complete = vi.fn();
+  render(<InteractionRenderer mode="learner" aiDeploymentId="lesson" onComplete={complete} interaction={{ id: 'check', type: 'concept-check', title: 'Explain', question: 'Which rivers?', timestamp: 10, pauseVideo: true, required: true, x: 50, y: 50 }} />);
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'Nile' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Check understanding' }));
+  await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('AI unavailable'));
+  expect(screen.getByRole('textbox')).toHaveValue('Nile');
+  expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toMatchObject({ deploymentId: 'lesson', learnerAnswer: 'Nile' });
+  fireEvent.click(screen.getByRole('button', { name: 'Submit for review & continue' }));
+  expect(complete).toHaveBeenCalledWith(undefined, { textAnswer: 'Nile', reviewStatus: 'pending', mediaTime: 10 });
+  vi.unstubAllGlobals();
+});

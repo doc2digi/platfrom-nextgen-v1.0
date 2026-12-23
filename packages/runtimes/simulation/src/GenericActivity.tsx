@@ -1,0 +1,27 @@
+import {useEffect,useMemo,useState} from 'react';
+import type {Block} from '../../../domain/src/course/courseModel';
+import {parseActivity,validateActivity} from './genericActivityModel';
+import './genericActivity.css';
+export default function GenericActivity({block}:{block:Block}){
+ const config=useMemo(()=>parseActivity(block.fields),[block.fields.activityConfig]);
+ const [answers,setAnswers]=useState<Record<string,string>>({});const [sequence,setSequence]=useState<string[]>([]);const [attempts,setAttempts]=useState(0);const [hint,setHint]=useState(0);const [result,setResult]=useState<boolean|null>(null);const [reflection,setReflection]=useState('');
+ useEffect(()=>{setAnswers({});setSequence([]);setAttempts(0);setHint(0);setResult(null);setReflection('');},[block.id,block.fields.activityConfig]);
+ const errors=validateActivity(block.fields);if(!config||errors.length)return <div role="alert" className="cv-generic-activity">Activity needs teacher configuration: {errors.join('; ')}</div>;
+ const c=config;const limit=Math.min(3,Math.max(1,Number(block.fields.maxAttempts)||3));const locked=attempts>=limit||result===true;
+ const order=sequence.length?sequence:c.steps||[];const set=(key:string,value:string)=>{setAnswers(a=>({...a,[key]:value}));setResult(null)};
+ const correct=()=>{switch(c.type){case 'match':case 'concept-map':return !!c.pairs?.every((p,i)=>answers[String(i)]===p.right);case 'ordering':return order.every((v,i)=>v===c.steps?.[i]);case 'missing':return (answers.value||'').trim().toLocaleLowerCase()===(c.answer||'').trim().toLocaleLowerCase();case 'simulation':return answers.observed==='yes';default:return answers.choice===String(c.correct)}};
+ const complete=()=>{switch(c.type){case 'match':case 'concept-map':return !!c.pairs?.every((_,i)=>answers[String(i)]);case 'ordering':return order.length>0;case 'missing':return !!answers.value?.trim();case 'simulation':return !!answers.observed;default:return answers.choice!==undefined}};
+ const check=()=>{if(locked||!complete())return;setResult(correct());setAttempts(a=>a+1)};
+ const move=(index:number,delta:number)=>{const next=[...order],target=index+delta;if(target<0||target>=next.length)return;[next[index],next[target]]=[next[target],next[index]];setSequence(next);setResult(null)};
+ return <section className="cv-generic-activity" aria-label={block.fields.title}><div className="cv-generic-kicker">INTERACTIVE LEARNING</div><h3>{block.fields.title}</h3><p>{block.fields.instructions}</p><div className="cv-generic-task"><strong style={{whiteSpace:'pre-wrap'}}>{c.question}</strong>
+ {['mcq','identify','scenario','debug','guided'].includes(c.type)&&<fieldset disabled={locked}><legend className="cv-sr-only">Select an answer</legend>{c.choices?.map((choice,i)=><label className="cv-generic-option" key={i}><input type="radio" name={'answer-'+block.id} checked={answers.choice===String(i)} onChange={()=>set('choice',String(i))}/>{choice}</label>)}</fieldset>}
+ {['match','concept-map'].includes(c.type)&&c.pairs?.map((pair,i)=><label key={i} className="cv-generic-pair"><span>{pair.left}</span><select disabled={locked} value={answers[String(i)]||''} onChange={e=>set(String(i),e.target.value)}><option value="">Choose match…</option>{c.pairs?.map((p,j)=><option key={j} value={p.right}>{p.right}</option>)}</select></label>)}
+ {c.type==='ordering'&&<ol className="cv-generic-order">{order.map((step,i)=><li key={step}><span>{step}</span><div><button type="button" disabled={locked||i===0} onClick={()=>move(i,-1)} aria-label={'Move '+step+' up'}>↑</button><button type="button" disabled={locked||i===order.length-1} onClick={()=>move(i,1)} aria-label={'Move '+step+' down'}>↓</button></div></li>)}</ol>}
+ {c.type==='missing'&&<label className="cv-generic-pair">Your answer<input disabled={locked} value={answers.value||''} onChange={e=>set('value',e.target.value)} placeholder="Type the missing value"/></label>}
+ {c.type==='simulation'&&<div className="cv-generic-sim"><label>{c.variable||'Input'} <select disabled={locked} value={answers.index||'0'} onChange={e=>set('index',e.target.value)}>{c.values?.map((v,i)=><option value={i} key={i}>{v}</option>)}</select></label><div role="status">Illustrative outcome: <strong>{c.outputs?.[Number(answers.index)||0]}%</strong></div><label><input type="checkbox" disabled={locked} checked={answers.observed==='yes'} onChange={e=>set('observed',e.target.checked?'yes':'')}/> I compared the inputs and observed the outcomes.</label><small>This is a configured demonstration, not live model training.</small></div>}
+ </div><div className="cv-generic-actions"><button type="button" disabled={locked||!complete()} onClick={check}>Check answer</button><button type="button" disabled={locked||block.fields.progressiveHints==='false'||hint>=c.hints.length} onClick={()=>setHint(h=>h+1)}>Get hint</button><span>Attempt {attempts}/{limit}</span></div>
+ {hint>0&&<p className="cv-generic-hint" role="status">Hint {hint}: {c.hints[hint-1]}</p>}
+ {result!==null&&<div role="status" className={'cv-generic-feedback '+(result?'correct':'retry')}><strong>{result?'Well done!':attempts>=limit?'Attempts complete':'Try another approach'}</strong><p>{result||attempts>=limit?c.explanation:'Think about the feedback and try again.'}</p></div>}
+ <label className="cv-generic-reflect">Explain what you learned<textarea value={reflection} onChange={e=>setReflection(e.target.value)} rows={3} placeholder="Write your explanation in your own words"/></label>
+ </section>;
+}

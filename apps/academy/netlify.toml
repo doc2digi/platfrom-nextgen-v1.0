@@ -1,0 +1,29 @@
+[build]
+  command = "npm run build -w @cogverse/academy"
+  publish = "apps/academy/dist"
+  functions = "apps/academy/functions"
+
+[build.environment]
+  NODE_VERSION = "24.16.0"
+
+[[redirects]]
+  from = "/__/auth/*"
+  to = "https://vidinteract.firebaseapp.com/__/auth/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["firebase-admin", "express"]

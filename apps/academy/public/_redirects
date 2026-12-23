@@ -1,0 +1,5 @@
+# Ship these rules with the publish artifact, including manual/CLI deploys.
+# Firebase helpers must stay on this origin and take precedence over the SPA.
+/__/auth/* https://vidinteract.firebaseapp.com/__/auth/:splat 200!
+/api/* /.netlify/functions/api/:splat 200!
+/* /index.html 200

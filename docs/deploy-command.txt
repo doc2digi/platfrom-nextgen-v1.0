@@ -1,0 +1,10 @@
+firebase deploy --only firestore:rules --project vidinteract --config firebase.json
+netlify deploy --filter @cogverse/auth --site fc01b258-a71c-4ae7-9912-2ce734900523 --context production --prod
+netlify deploy --filter @cogverse/academy --site c140bcde-a7bd-4df7-93e0-94e9c407f37d --context production --prod
+netlify deploy --filter @cogverse/vlearn --site 6deb2b0a-6ce0-44f4-b1d5-b23c5accafbb --context production --prod
+netlify deploy --filter @cogverse/website --site 19bc6b42-f3d1-4f2c-b1af-57c4927d3b52 --context production --prod
+
+
+--------
+
+firebase deploy --only firestore:rules --project vidinteract --config apps/academy/firebase.json

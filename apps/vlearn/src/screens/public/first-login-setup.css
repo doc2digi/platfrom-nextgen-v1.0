@@ -1,0 +1,41 @@
+.vlearn-setup{min-height:100dvh;background:#f6f3ee;color:#17231f;padding:40px 24px 28px}
+.vlearn-setup__content{max-width:900px;margin:0 auto}
+.vlearn-setup__header{margin-bottom:24px}
+.vlearn-setup__eyebrow{margin:0 0 9px;color:#16766a;font-size:13px;font-weight:750}
+.vlearn-setup__header h1{margin:0;font-size:clamp(27px,4vw,38px);font-weight:850;letter-spacing:-.04em;line-height:1.16}
+.vlearn-setup__header>p:last-child{margin:12px 0 0;color:#59665e;font-size:15px;line-height:1.6}
+.vlearn-setup button{font:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.vlearn-setup button:focus-visible{outline:3px solid #16766a;outline-offset:5px}
+.vlearn-setup button:disabled{cursor:wait;opacity:.7}
+.vlearn-setup__learner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;width:100%;padding:28px;border:1px solid #b8d4c7;border-radius:22px;background:#edf5ee;text-align:left;color:inherit}
+.vlearn-setup__learner:hover:not(:disabled){border-color:#16766a;box-shadow:0 8px 24px #173b3110}
+.vlearn-setup__learner-content{min-width:0}
+.vlearn-setup__learner-top{display:flex;align-items:center;gap:12px}
+.vlearn-setup__icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#d9eade;color:#17664e;flex-shrink:0}
+.vlearn-setup__badge{color:#28664e;font-size:12px;font-weight:750}
+.vlearn-setup__learner h2{margin:16px 0 8px;font-size:27px;line-height:1.2;font-weight:800;letter-spacing:-.025em}
+.vlearn-setup__learner p{max-width:440px;margin:0;font-size:15px;color:#4e6156;line-height:1.6}
+.vlearn-setup__benefits{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 0 22px;padding:0;font-size:13px;color:#365c49}
+.vlearn-setup__benefits li{display:flex;align-items:center;gap:6px}
+.vlearn-setup__benefits svg{flex-shrink:0}
+.vlearn-setup__primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;background:#b84b00;color:#fff;border-radius:11px;font-size:15px;font-weight:750;line-height:1.4}
+.vlearn-setup__journey{align-self:center;padding:14px 10px 10px}
+.vlearn-setup__preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:170px;background:#dcebe0;border:1px solid #c9dfce;border-radius:17px;color:#31634d;font-size:14px;font-weight:650}
+.vlearn-setup__preview-track{width:65%;height:5px;background:#c0d7c6;border-radius:5px;overflow:hidden}
+.vlearn-setup__preview-track span{display:block;width:45%;height:100%;background:#39765a}
+.vlearn-setup__journey-steps{display:flex;justify-content:space-between;gap:8px;margin-top:14px;font-size:12px;color:#567161}
+.vlearn-setup__creators{margin-top:26px}
+.vlearn-setup__creators>h2{margin:0 0 12px;font-size:14px;font-weight:700;color:#5f6a63}
+.vlearn-setup__creator-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vlearn-setup__creator{display:flex;align-items:flex-start;gap:13px;min-width:0;padding:20px;border:1px solid #dedfd7;border-radius:15px;background:#fff;text-align:left;color:#344d40}
+.vlearn-setup__creator>svg{flex-shrink:0;margin-top:2px;color:#567363}
+.vlearn-setup__creator>div{min-width:0}
+.vlearn-setup__creator:hover:not(:disabled){border-color:#7da38e}
+.vlearn-setup__creator h3{margin:0;font-size:16px;font-weight:750;line-height:1.3;color:#253a2e}
+.vlearn-setup__creator p{margin:7px 0 13px;font-size:13px;line-height:1.6;color:#65736a}
+.vlearn-setup__creator span{display:inline-flex;align-items:center;gap:7px;min-height:24px;font-size:13px;font-weight:700;color:#28634c}
+.vlearn-setup__invitation{display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:22px 0 0;font-size:12px;line-height:1.6;color:#65736a}
+.vlearn-setup__invitation svg{flex-shrink:0;margin-top:2px}
+.vlearn-setup__error{padding:14px 16px;margin:0 0 18px;border:1px solid #f3b4b4;background:#fff1f1;border-radius:12px;color:#9c2929;font-size:14px;line-height:1.5}
+@media(max-width:639px){.vlearn-setup{padding:24px 16px}.vlearn-setup__header{margin-bottom:20px}.vlearn-setup__learner{display:block;padding:22px 20px;border-radius:18px}.vlearn-setup__journey{display:none}.vlearn-setup__learner h2{font-size:25px}.vlearn-setup__benefits{display:grid;gap:9px;margin:16px 0 20px}.vlearn-setup__primary{width:100%}.vlearn-setup__creator-grid{grid-template-columns:1fr;gap:10px}.vlearn-setup__creator{padding:17px}.vlearn-setup__creators{margin-top:22px}.vlearn-setup__invitation{justify-content:flex-start;margin-top:20px}.vlearn-setup button{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){.vlearn-setup button{transition:none}}

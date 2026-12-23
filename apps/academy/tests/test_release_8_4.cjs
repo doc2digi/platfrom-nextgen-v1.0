@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {parseDefinition,resolveState}=require(process.argv[2]+'/engine.js');
+const {outputPatch}=require(process.argv[2]+'/pythonBindings.js');
+const p={starter:'result = {"y": params["x"]*2}',mode:'bind',inputs:[{name:'x',source:'x'}],outputs:[{name:'y',target:'y'}],expanded:false};
+const d={version:1,title:'Double',description:'',variables:{x:2,y:0,vec:[0,0]},computed:{twice:{op:'mul',args:[{ref:'y'},2]}},components:[{id:'experiment',type:'python-experiment',label:'Python',props:{},python:p}]};
+const parse=x=>parseDefinition(JSON.stringify(x));
+parse(d);assert.deepEqual(outputPatch(d,p,{y:4}),{y:4});assert.equal(resolveState(d,{...d.variables,...outputPatch(d,p,{y:4})})({ref:'twice'}),8);
+for(const v of [null,[],{}, {y:'4'},{y:Infinity},{y:1e10}])assert.throws(()=>outputPatch(d,p,v));
+const q={...p,outputs:[{name:'v',target:'vec'}]};assert.deepEqual(outputPatch(d,q,{v:[1,2]}),{vec:[1,2]});for(const v of [[1],[1,'2'],[1,2,3]])assert.throws(()=>outputPatch(d,q,{v}));
+for(const patch of [{inputs:[{name:'x',source:'missing'}]},{outputs:[{name:'y',target:'twice'}]},{outputs:[]},{mode:'bad'},{outputs:[{name:'y',target:'y'},{name:'z',target:'y'}]}])assert.throws(()=>parse({...d,components:[{...d.components[0],python:{...p,...patch}}]}));
+assert.throws(()=>parse({...d,task:{prompt:'x',hint:'',condition:true,attempts:1,graded:true,marks:1}}));console.log('Binding validation tests passed');

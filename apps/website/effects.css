@@ -1,0 +1,128 @@
+/* CogverseAI interactive layer: loaded after style.css */
+:root{--teal:#19b8a6;--mint:#68d6c3;--navy:#071a2c}
+.progress-bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--teal),var(--mint),#b9a8ff);z-index:100;pointer-events:none}
+.header{transition:box-shadow .3s,background .3s,backdrop-filter .3s}
+.header.is-scrolled{box-shadow:0 8px 30px rgba(7,26,44,.14);backdrop-filter:saturate(1.4) blur(10px)}
+.nav-shell a:not(.nav-cta){position:relative}
+.nav-shell a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .25s}
+.nav-shell a:not(.nav-cta):hover::after{transform:scaleX(1)}
+
+/* Hero: glowing orbs + animated headline accent */
+.hero .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;animation:float 14s ease-in-out infinite}
+.hero .orb.a{width:360px;height:360px;background:var(--teal);top:-80px;right:8%}
+.hero .orb.b{width:300px;height:300px;background:#7c6cff;bottom:-90px;left:-60px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(30px,-34px) scale(1.12)}}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--mint),#b9a8ff,var(--mint));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero-grid-bg,.home-hero-experiences{transition:transform .25s ease-out;will-change:transform}
+.home-hero-experiences{animation:rise .9s .15s both}
+.hero-copy>*{animation:rise .8s both}
+.hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.24s}.hero-copy>*:nth-child(4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hero-proof .proof-icon{animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(104,214,195,.6)}100%{box-shadow:0 0 0 16px transparent}}
+
+/* Buttons */
+.button{position:relative;overflow:hidden;transition:transform .2s,box-shadow .25s}
+.button:hover{box-shadow:0 12px 28px rgba(25,184,166,.35)}
+.button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%)}
+.button:hover::after{transform:translateX(120%);transition:transform .7s}
+
+/* Scroll reveal (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* Tilt cards with glare */
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;position:relative}
+.tilt:hover{box-shadow:0 22px 50px rgba(7,26,44,.18)}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 55%)}
+.tilt:hover::before{opacity:1}
+
+/* Guided path: steps light up in sequence so the flow is clear */
+.learner-path-step{transition:transform .35s,box-shadow .35s,background .35s,opacity .35s}
+.is-live .learner-path-step{opacity:.55}
+.is-live .learner-path-step.active{opacity:1;transform:translateY(-6px) scale(1.03);box-shadow:0 14px 30px rgba(25,184,166,.3)}
+
+/* Section headings get an underline that draws in */
+.section-intro h2,.corporate-intro h2,.regional-section h2{position:relative}
+.js .section-intro.reveal.in h2::after,.js .corporate-intro .reveal.in h2::after{content:"";display:block;width:64px;height:4px;margin-top:14px;border-radius:4px;background:linear-gradient(90deg,var(--teal),#b9a8ff);animation:grow .8s .2s both}
+@keyframes grow{from{width:0}}
+.text-link svg{transition:transform .25s}.text-link:hover svg{transform:translateX(6px)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@media (hover:none){.tilt{transform:none!important}}
+
+/* Try-it demos */
+.try-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px;margin-top:36px}
+.try-card{background:#fff;border:1px solid #dce9eb;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(7,26,44,.07);min-height:380px}
+.try-card h3{margin:0 0 4px;font-size:1.15rem}.try-card .sub{color:#607782;font-size:.9rem;margin:0 0 16px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;border:0;border-radius:999px;padding:8px 10px;background:#f1f8f8;color:#253a4c;font-weight:600;font-size:.82rem;cursor:pointer;transition:.25s}
+.tabs button.on{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(25,184,166,.35)}
+.screen{background:linear-gradient(135deg,#0a2033,#163b50);border-radius:14px;color:#fff;padding:18px;min-height:190px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.play-row{display:flex;align-items:center;gap:12px}
+.play-btn{width:42px;height:42px;border-radius:50%;border:0;background:var(--mint);color:var(--navy);font-size:16px;cursor:pointer;flex:none}
+.track{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}.track i{display:block;height:100%;width:0;background:var(--mint)}
+.opts{display:grid;gap:8px}.opts button{text-align:left;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;border-radius:10px;padding:10px 12px;cursor:pointer;font:inherit;transition:.2s}
+.opts button:hover{background:rgba(255,255,255,.16)}.opts button.good{background:#19b8a6;border-color:#19b8a6}.opts button.bad{background:#c0504d;border-color:#c0504d;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.badge{align-self:flex-start;background:#fff;color:var(--navy);border-radius:999px;padding:6px 14px;font-weight:700;animation:pop .5s}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.code{background:#0a2033;color:#d4e3e9;border-radius:14px;padding:16px;font:.9rem/1.7 ui-monospace,Consolas,monospace}
+.code input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#68d6c3;border-radius:6px;padding:2px 8px;font:inherit;width:8.5em}
+.code input.num{width:3.5em}.code .k{color:#b9a8ff}.code .o{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(255,255,255,.25);min-height:5.2em;color:#fff}
+.code .o div{animation:rise .3s both}
+.run{margin-top:14px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;padding:10px 22px;cursor:pointer}
+.try-card .note{font-size:.78rem;color:#607782;margin-top:12px}.try-card .note a{color:var(--teal);font-weight:700}
+
+/* Dark mode toggle (inverts the light page, keeps dark sections as they are) */
+.theme-toggle{border:1px solid #dce9eb;background:transparent;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:17px;margin-left:12px;transition:transform .3s}
+.theme-toggle:hover{transform:rotate(25deg) scale(1.1)}
+html.dark{filter:invert(.92) hue-rotate(180deg);background:#fff}
+html.dark .hero,html.dark .footer,html.dark .screen,html.dark .code,html.dark .progress-bar,html.dark .tabs button.on,html.dark .run,html.dark .play-btn{filter:invert(1) hue-rotate(180deg)}
+
+/* Simulated video player */
+.screen.player{padding:0;gap:0;justify-content:flex-start;position:relative;overflow:hidden;min-height:260px;background:#06141f;border:1px solid rgba(255,255,255,.12)}
+.vp-stage{position:relative;flex:1;min-height:150px;padding:14px 16px 6px;display:flex;flex-direction:column;gap:10px;background:radial-gradient(ellipse at 80% 0,#1d4f66,#0a2033 70%);cursor:pointer}
+.vp-code{font:.85rem/1.6 ui-monospace,Consolas,monospace;background:rgba(0,0,0,.35);border-radius:8px;padding:8px 12px;min-height:3.9em;align-self:flex-start}
+.vp-code .k{color:#b9a8ff}.vp-code .hl{background:rgba(104,214,195,.22);border-radius:4px;animation:pulse 1.4s infinite}
+.vp-path{position:relative;display:flex;justify-content:space-between;align-items:flex-end;height:56px;padding:0 6%}
+.vp-stone{width:58px;height:16px;border-radius:50% / 100%;background:#26475a;text-align:center;font:700 .7rem/16px monospace;color:#93b4c5;transition:.3s}
+.vp-stone.lit{background:var(--mint);color:var(--navy);box-shadow:0 0 18px rgba(104,214,195,.7)}
+.vp-bot{position:absolute;bottom:14px;font-size:1.7rem;transition:left .1s linear}
+.vp-out{font:.8rem monospace;color:var(--mint);min-height:1.3em;white-space:pre-wrap}
+.vp-cap{background:rgba(0,0,0,.55);text-align:center;font-size:.85rem;padding:7px 10px;color:#fff}
+.vp-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#0b2233}
+.vp-btn{border:0;background:transparent;color:#fff;font-size:15px;cursor:pointer;min-width:26px}
+.vp-spd{font-size:.75rem;font-weight:700;border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:2px 6px}
+.vp-track{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.2);cursor:pointer;position:relative}
+.vp-track i{display:block;height:100%;background:var(--mint);border-radius:6px;position:relative}
+.vp-track i::after{content:"";position:absolute;right:-6px;top:-4px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(104,214,195,.4)}
+.vp-time{font:.72rem monospace;color:#d4e3e9;white-space:nowrap}
+.vp-poster{position:absolute;inset:0;border:0;background:radial-gradient(ellipse at 70% 30%,#1d4f66,#0a2033);color:#fff;font:inherit;cursor:pointer;display:grid;place-content:center;gap:8px;text-align:center;z-index:2}
+.vp-poster .big{width:64px;height:64px;border-radius:50%;background:var(--mint);color:var(--navy);display:grid;place-items:center;font-size:24px;margin:0 auto;animation:pulse 2.4s infinite}
+.vp-poster small{color:#93b4c5}
+
+/* Clickable quiz options, steps, language bubbles */
+.journey-options span[role=button],.learner-path-step,.regional-bubble[role=button]{cursor:pointer}
+.journey-options span[role=button]{transition:transform .2s,background .2s,box-shadow .2s}
+.journey-options span[role=button]:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(25,184,166,.25)}
+.journey-options span.bad{animation:shake .35s;background:#fde4e2;color:#a33a36}
+.journey-options span.selected{animation:pop .45s}
+.regional-bubble[role=button]{transition:transform .25s,box-shadow .25s,background .25s}
+.regional-bubble[role=button]:hover{transform:scale(1.06)}
+.regional-bubble.picked{box-shadow:0 0 0 3px var(--teal),0 12px 30px rgba(25,184,166,.35)}
+.regional-bubble-main.swap{animation:pop .5s}
+.confetti{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:200;animation:fly .85s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(300deg);opacity:0}}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border:0;border-radius:50%;background:var(--teal);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 22px rgba(7,26,44,.25);opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s;z-index:90}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.confetti{display:none}}
+
+.nav-shell .logo::after { display: none; }

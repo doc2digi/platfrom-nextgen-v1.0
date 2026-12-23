@@ -1,0 +1,1280 @@
+{
+  "title": "RAG \u00b7 Continuous knowledge journey",
+  "chapters": [
+    {
+      "at": 0,
+      "title": "Ingest",
+      "description": "Collect external documents without retraining the LLM."
+    },
+    {
+      "at": 6,
+      "title": "Chunk",
+      "description": "Split documents into searchable passages."
+    },
+    {
+      "at": 12,
+      "title": "Embed",
+      "description": "Transform text into numerical vectors."
+    },
+    {
+      "at": 18,
+      "title": "Index",
+      "description": "Store vectors with source text and metadata."
+    },
+    {
+      "at": 24,
+      "title": "Query",
+      "description": "Embed the user question."
+    },
+    {
+      "at": 30,
+      "title": "Retrieve",
+      "description": "Rank passages by cosine similarity."
+    },
+    {
+      "at": 36,
+      "title": "Augment",
+      "description": "Assemble instructions, evidence and question."
+    },
+    {
+      "at": 42,
+      "title": "Generate",
+      "description": "Stream a simulated grounded answer with its source."
+    }
+  ],
+  "scenes": [
+    {
+      "title": "Connected RAG pipeline",
+      "description": "A continuous 48-second journey.",
+      "duration": 48,
+      "elements": [
+        {
+          "id": "node0",
+          "type": "Node",
+          "x": 15,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "text": "Documents",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active0",
+          "type": "Node",
+          "x": 15,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Documents",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node1",
+          "type": "Node",
+          "x": 170,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "text": "Chunker",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active1",
+          "type": "Node",
+          "x": 170,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Chunker",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node2",
+          "type": "Node",
+          "x": 325,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "text": "Embedder",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active2",
+          "type": "Node",
+          "x": 325,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Embedder",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node3",
+          "type": "Node",
+          "x": 480,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "text": "Vector DB",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active3",
+          "type": "Node",
+          "x": 480,
+          "y": 28,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Vector DB",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node4",
+          "type": "Node",
+          "x": 15,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "text": "Question",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active4",
+          "type": "Node",
+          "x": 15,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Question",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node5",
+          "type": "Node",
+          "x": 170,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "text": "Retriever",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active5",
+          "type": "Node",
+          "x": 170,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Retriever",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node6",
+          "type": "Node",
+          "x": 325,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "text": "Context",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active6",
+          "type": "Node",
+          "x": 325,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "Context",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "node7",
+          "type": "Node",
+          "x": 480,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "text": "LLM",
+          "fill": "#64748b"
+        },
+        {
+          "id": "active7",
+          "type": "Node",
+          "x": 480,
+          "y": 302,
+          "w": 145,
+          "h": 38,
+          "opacity": 0,
+          "text": "LLM",
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire0",
+          "type": "line",
+          "x": 160,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "x2": 170,
+          "y2": 47,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow0",
+          "type": "DataFlow",
+          "x": 160,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 170,
+          "y2": 47,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire1",
+          "type": "line",
+          "x": 315,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "x2": 325,
+          "y2": 47,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow1",
+          "type": "DataFlow",
+          "x": 315,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 325,
+          "y2": 47,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire2",
+          "type": "line",
+          "x": 470,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "x2": 480,
+          "y2": 47,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow2",
+          "type": "DataFlow",
+          "x": 470,
+          "y": 47,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 480,
+          "y2": 47,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire4",
+          "type": "line",
+          "x": 160,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "x2": 170,
+          "y2": 321,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow4",
+          "type": "DataFlow",
+          "x": 160,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 170,
+          "y2": 321,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire5",
+          "type": "line",
+          "x": 315,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "x2": 325,
+          "y2": 321,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow5",
+          "type": "DataFlow",
+          "x": 315,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 325,
+          "y2": 321,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "wire6",
+          "type": "line",
+          "x": 470,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "x2": 480,
+          "y2": 321,
+          "stroke": "#64748b"
+        },
+        {
+          "id": "flow6",
+          "type": "DataFlow",
+          "x": 470,
+          "y": 321,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 480,
+          "y2": 321,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "bridge",
+          "type": "path",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "d": "M552 66 V79 H242 V302",
+          "stroke": "#334155",
+          "fill": "none"
+        },
+        {
+          "id": "bridgeflow",
+          "type": "DataFlow",
+          "x": 552,
+          "y": 66,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 552,
+          "y2": 79,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "bridgeflow2",
+          "type": "DataFlow",
+          "x": 552,
+          "y": 79,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 242,
+          "y2": 79,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "bridgeflow3",
+          "type": "DataFlow",
+          "x": 242,
+          "y": 79,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 242,
+          "y2": 302,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "doc0",
+          "type": "Document",
+          "x": 40,
+          "y": 125,
+          "w": 145,
+          "h": 105,
+          "opacity": 0,
+          "text": "HR policy",
+          "fill": "#60a5fa"
+        },
+        {
+          "id": "doc1",
+          "type": "Document",
+          "x": 240,
+          "y": 125,
+          "w": 145,
+          "h": 105,
+          "opacity": 0,
+          "text": "Remote work",
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "doc2",
+          "type": "Document",
+          "x": 440,
+          "y": 125,
+          "w": 145,
+          "h": 105,
+          "opacity": 0,
+          "text": "Travel policy",
+          "fill": "#fbbf24"
+        },
+        {
+          "id": "splitdoc",
+          "type": "Document",
+          "x": 35,
+          "y": 130,
+          "w": 150,
+          "h": 105,
+          "opacity": 0,
+          "text": "HR policy",
+          "fill": "#60a5fa"
+        },
+        {
+          "id": "splitflow",
+          "type": "DataFlow",
+          "x": 185,
+          "y": 180,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 350,
+          "y2": 180,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "chunks",
+          "type": "ChunkGroup",
+          "x": 350,
+          "y": 100,
+          "w": 245,
+          "h": 170,
+          "opacity": 0,
+          "labels": [
+            "Annual leave: 24 days",
+            "Leave approval",
+            "HR portal"
+          ],
+          "start": 6,
+          "effectDuration": 3,
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "chunk",
+          "type": "Document",
+          "x": 25,
+          "y": 125,
+          "w": 145,
+          "h": 105,
+          "opacity": 0,
+          "text": "Leave passage",
+          "fill": "#60a5fa"
+        },
+        {
+          "id": "embed",
+          "type": "Node",
+          "x": 220,
+          "y": 140,
+          "w": 145,
+          "h": 65,
+          "opacity": 0,
+          "text": "Embedding model",
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "ef1",
+          "type": "DataFlow",
+          "x": 170,
+          "y": 170,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 220,
+          "y2": 170,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "ef2",
+          "type": "DataFlow",
+          "x": 365,
+          "y": 170,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 415,
+          "y2": 170,
+          "fill": "#34d399"
+        },
+        {
+          "id": "vec",
+          "type": "Vector",
+          "x": 415,
+          "y": 125,
+          "w": 195,
+          "h": 100,
+          "opacity": 0,
+          "values": [
+            1,
+            0.1,
+            0,
+            0
+          ],
+          "start": 13,
+          "effectDuration": 3,
+          "fill": "#34d399"
+        },
+        {
+          "id": "space",
+          "type": "VectorSpace",
+          "x": 70,
+          "y": 90,
+          "w": 500,
+          "h": 195,
+          "opacity": 0,
+          "labels": [
+            "Leave",
+            "Remote",
+            "Travel",
+            "HR portal",
+            "Security",
+            "Expenses"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "start": 18,
+          "effectDuration": 3,
+          "fill": "#60a5fa"
+        },
+        {
+          "id": "query",
+          "type": "Node",
+          "x": 20,
+          "y": 252,
+          "w": 125,
+          "h": 35,
+          "opacity": 0,
+          "text": "Query vector",
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "search",
+          "type": "VectorSpace",
+          "x": 70,
+          "y": 90,
+          "w": 500,
+          "h": 195,
+          "opacity": 0,
+          "labels": [
+            "Leave",
+            "Remote",
+            "Travel",
+            "HR portal",
+            "Security",
+            "Expenses"
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "start": 30,
+          "effectDuration": 1,
+          "fill": "#34d399"
+        },
+        {
+          "id": "prompt",
+          "type": "PromptBuilder",
+          "x": 135,
+          "y": 105,
+          "w": 370,
+          "h": 150,
+          "opacity": 0,
+          "labels": [
+            "Answer using evidence",
+            "HR policy: 24 paid leave days",
+            "How many leave days do I get?"
+          ],
+          "start": 36,
+          "effectDuration": 4,
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "input",
+          "type": "Node",
+          "x": 20,
+          "y": 155,
+          "w": 130,
+          "h": 55,
+          "opacity": 0,
+          "text": "Augmented prompt",
+          "fill": "#60a5fa"
+        },
+        {
+          "id": "genflow",
+          "type": "DataFlow",
+          "x": 150,
+          "y": 182,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 205,
+          "y2": 182,
+          "fill": "#22d3ee"
+        },
+        {
+          "id": "net",
+          "type": "NeuralNetwork",
+          "x": 205,
+          "y": 125,
+          "w": 125,
+          "h": 110,
+          "opacity": 0,
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "outflow",
+          "type": "DataFlow",
+          "x": 330,
+          "y": 182,
+          "w": 0,
+          "h": 0,
+          "opacity": 0,
+          "x2": 365,
+          "y2": 182,
+          "fill": "#34d399"
+        },
+        {
+          "id": "answer",
+          "type": "StreamingText",
+          "x": 365,
+          "y": 115,
+          "w": 255,
+          "h": 130,
+          "opacity": 0,
+          "labels": [
+            "24 paid annual leave days",
+            "per calendar year.",
+            "Source: HR policy"
+          ],
+          "start": 42.5,
+          "effectDuration": 5,
+          "fill": "#34d399"
+        }
+      ],
+      "actions": [
+        {
+          "target": "active0",
+          "at": 0,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active0",
+          "at": 5.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active1",
+          "at": 6,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active1",
+          "at": 11.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active2",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active2",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active3",
+          "at": 18,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active3",
+          "at": 23.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active4",
+          "at": 24,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active4",
+          "at": 29.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active5",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active5",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active6",
+          "at": 36,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "active6",
+          "at": 41.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "active7",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow0",
+          "at": 0,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow0",
+          "at": 5.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "flow1",
+          "at": 6,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow1",
+          "at": 11.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "flow2",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow2",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "flow4",
+          "at": 24,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow4",
+          "at": 29.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "flow5",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow5",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "flow6",
+          "at": 36,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "flow6",
+          "at": 41.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "bridgeflow",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "bridgeflow",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "bridgeflow2",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "bridgeflow2",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "bridgeflow3",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "bridgeflow3",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "doc0",
+          "at": 0,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "doc0",
+          "at": 5.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "doc0",
+          "at": 0,
+          "duration": 4,
+          "to": {
+            "x": 20,
+            "y": -10
+          }
+        },
+        {
+          "target": "doc1",
+          "at": 0,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "doc1",
+          "at": 5.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "doc1",
+          "at": 0,
+          "duration": 4,
+          "to": {
+            "x": 20,
+            "y": -10
+          }
+        },
+        {
+          "target": "doc2",
+          "at": 0,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "doc2",
+          "at": 5.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "doc2",
+          "at": 0,
+          "duration": 4,
+          "to": {
+            "x": 20,
+            "y": -10
+          }
+        },
+        {
+          "target": "splitdoc",
+          "at": 6,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "splitdoc",
+          "at": 11.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "splitflow",
+          "at": 6,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "splitflow",
+          "at": 11.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "chunks",
+          "at": 6,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "chunks",
+          "at": 11.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "chunk",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "chunk",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "embed",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "embed",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "ef1",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "ef1",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "ef2",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "ef2",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "vec",
+          "at": 12,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "vec",
+          "at": 17.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "space",
+          "at": 18,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "space",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "query",
+          "at": 24,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "query",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "query",
+          "at": 24,
+          "duration": 5,
+          "to": {
+            "x": 220,
+            "y": -30
+          }
+        },
+        {
+          "target": "search",
+          "at": 30,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "search",
+          "at": 35.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "space",
+          "at": 30,
+          "duration": 0.3,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "prompt",
+          "at": 36,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "prompt",
+          "at": 41.65,
+          "duration": 0.35,
+          "to": {
+            "opacity": 0
+          }
+        },
+        {
+          "target": "input",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "genflow",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "net",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "outflow",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        },
+        {
+          "target": "answer",
+          "at": 42,
+          "duration": 0.35,
+          "to": {
+            "opacity": 1
+          }
+        }
+      ]
+    }
+  ]
+}

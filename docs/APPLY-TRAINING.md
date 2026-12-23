@@ -1,0 +1,3 @@
+# Apply revised training workspace
+
+Extract over the original platform snapshot on a feature branch. This supersedes the earlier training overlay. The four central integration files (apps/auth/Account.tsx, apps/auth/main.tsx, services/accounts/store.ts, packages/types/index.ts) are restored to the original snapshot to undo the previous overlay; review diffs before overwriting any subsequent edits. Existing Academy/VLearn behavior is unchanged. Shared Firebase config adds training to the same-origin handler list. See apps/training/README.md for provider setup, deployment and verification. No credentials included.

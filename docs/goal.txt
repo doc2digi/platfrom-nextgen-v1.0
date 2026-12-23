@@ -1,0 +1,14 @@
+VLearn Studio’s core goal is:
+Help educators and corporate trainers turn ordinary videos into interactive learning experiences, then help learners actively understand those videos.
+The two sides are connected:
+Creator workflow: import YouTube/video content, create projects, generate or edit checkpoints, add chapters, notes, transcripts, AI questions, then publish or embed the interactive lesson.
+Learner workflow: watch the video, answer timestamp-based questions, use transcripts and chapters, take notes, ask the AI tutor questions in context, and review the final score or missed checkpoints.
+Business model: AI-powered generation and tutoring use credits, with billing and credit management built into the app.
+Main differentiator: this is not primarily a course library. It is an interactive video learning platform where the video itself becomes an active lesson.
+
+
+Compliance training
+Product onboarding
+Lecture with knowledge checks
+Safety walkthrough
+Scenario-based assessment

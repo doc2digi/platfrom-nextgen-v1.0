@@ -1,0 +1,37 @@
+[build]
+  command = "npm run build -w @cogverse/auth"
+  publish = "apps/auth/dist"
+  functions = "apps/auth/functions"
+
+[build.environment]
+  NODE_VERSION = "24.16.0"
+  VITE_FIREBASE_AUTH_DOMAIN = "auth.cogverseai.com"
+
+
+[[redirects]]
+  from = "/sso"
+  to = "/.netlify/functions/sso"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/account"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/__/auth/*"
+  to = "https://vidinteract.firebaseapp.com/__/auth/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+
+
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["firebase-admin"]

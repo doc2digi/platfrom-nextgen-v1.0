@@ -1,0 +1,55 @@
+{
+  "firestore": [
+    {
+      "database": "(default)",
+      "rules": "firestore.rules",
+      "indexes": "firestore.indexes.json"
+    },
+    {
+      "database": "academy",
+      "rules": "apps/academy/firestore.rules",
+      "indexes": "apps/academy/firestore.indexes.json"
+    },
+    {
+      "database": "training",
+      "rules": "apps/training/firestore.rules",
+      "indexes": "apps/training/firestore.indexes.json"
+    }
+  ],
+  "hosting": {
+    "public": "firebase-auth-hosting",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          {
+            "key": "Cross-Origin-Opener-Policy",
+            "value": "same-origin-allow-popups"
+          }
+        ]
+      }
+    ]
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions/audio-extraction",
+      "codebase": "audio-extraction",
+      "runtime": "nodejs22",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "test",
+        "*.log",
+        ".env*.local"
+      ]
+    }
+  ]
+}

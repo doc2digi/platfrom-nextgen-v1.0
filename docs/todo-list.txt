@@ -1,0 +1,21 @@
+This is a broad operational feature set rather than a single code fix. It would require several separate pieces:
+- Automated Firestore backups and restore procedures
+- Data retention/deletion jobs and user-facing deletion policy
+- Monitoring/health dashboards and metrics
+- Incident alerts for failures, billing, AI, and delivery
+- Schema versioning plus migrations for projects, deployments, and assessment records
+
+
+Bug to be fixed
+
+1. Assessment modal is not popinng. Need serious fix
+2. Cloud Auto Interaction generation didnt work. need to fix
+
+
+Extract interaction and assessment generation into worker functions.
+Add Firestore job creation/status updates.
+Add a Netlify background worker.
+Return jobId from both API endpoints.
+Add polling and resume behavior to both UIs.
+Add retry and credit idempotency.
+Add tests for queued, running, completed, failed, and refreshed jobs.

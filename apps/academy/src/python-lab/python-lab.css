@@ -1,0 +1,283 @@
+.python-lab {
+  --pyl-paper: #fff;
+  --pyl-ink: #19302a;
+  --pyl-muted: #48655b;
+  --pyl-border: #d4e2d9;
+  --pyl-accent: #17664d;
+  --pyl-tint: #e8f4ec;
+  background: #f4f7f3;
+  color: var(--pyl-ink);
+  padding: 2px clamp(8px, 1.2vw, 18px) 8px;
+  min-width: 0;
+}
+.auth-shell__main:has(.python-lab) { padding-block:4px; }
+/* Lessons grow with their content; the page owns the primary vertical scroll. */
+.python-lab { --pyl-scroll-top:16px; padding-bottom:32px; }
+.python-lab[data-view="lesson"] { min-height:calc(100dvh - 32px); }
+.pyl-activity-region { min-width:0; }
+@media(min-width:1101px) {
+  .pyl-guide,.pyl-detail { position:sticky; top:var(--pyl-scroll-top); max-height:calc(100dvh - var(--pyl-scroll-top) - 20px); overflow:auto; scrollbar-gutter:stable; }
+}
+@media(max-width:1023px) {
+  .python-lab { --pyl-scroll-top:76px; }
+}
+.python-lab[data-theme="dark"] { color-scheme: dark; --pyl-paper:#1b2923; --pyl-ink:#e6f1e9; --pyl-muted:#b4c9be; --pyl-border:#3b5449; --pyl-accent:#9cdbbd; --pyl-tint:#293e34; background:#132019; }
+.pyl-heading,.pyl-actions,.pyl-editor-bar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.pyl-heading,.pyl-editor-bar { justify-content:space-between; }
+.pyl-heading { position:relative; gap:4px 12px; }
+.pyl-heading h1 { font-size:clamp(20px,2.15vw,28px); font-weight:750; line-height:1.2; letter-spacing:-.035em; }
+.pyl-topic-title { display:flex; align-items:center; gap:6px; }
+.pyl-completion-check { flex-shrink:0; color:var(--pyl-accent); stroke-width:3; }
+.pyl-heading > div:first-child { min-width:0; }
+.python-lab .pyl-header-menu { display:none; }
+.pyl-header-actions { gap:5px; }
+.pyl-kicker { color:var(--pyl-accent); font-size:.8rem; font-weight:750; display:flex; gap:7px; align-items:center; }
+.python-lab button { display:inline-flex; gap:6px; align-items:center; justify-content:center; padding:7px 11px; min-height:40px; border:1px solid var(--pyl-border); border-radius:8px; background:var(--pyl-paper); font-weight:650; font-size:.85rem; cursor:pointer; }
+.python-lab button:disabled { opacity:.5; cursor:default; }
+.python-lab button:hover:not(:disabled),.python-lab button[aria-current],.python-lab button[aria-pressed="true"] { background:var(--pyl-tint); }
+.python-lab .pyl-primary { color:var(--pyl-paper); background:var(--pyl-accent); border-color:var(--pyl-accent); }
+.python-lab .pyl-primary:hover:not(:disabled) { background:var(--pyl-accent); filter:brightness(.9); }
+.python-lab :focus-visible { outline:2px solid var(--pyl-accent); outline-offset:2px; }
+.pyl-layout,.pyl-activity { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; min-width:0; align-items:start; }
+.pyl-layout[data-guide="true"] { grid-template-columns:minmax(160px,var(--pyl-nav-width)) minmax(0,1fr); }
+.pyl-activity { grid-template-columns:minmax(0,1fr) minmax(220px,var(--pyl-detail)); }
+.pyl-panel { padding:14px; border:1px solid var(--pyl-border); border-radius:12px; background:var(--pyl-paper); min-width:0; overflow-wrap:anywhere; }
+.pyl-panel h2 { font-size:1.22rem; font-weight:750; }
+.pyl-panel h3,.pyl-panel h4 { font-weight:750; }
+.pyl-panel p { color:var(--pyl-muted); line-height:1.5; }
+.pyl-start-guide { margin-block:12px; }
+.pyl-start-steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:8px; padding:0; list-style:none; }
+.pyl-start-steps li { display:grid; align-content:start; gap:4px; padding:9px 11px; border-radius:8px; background:var(--pyl-tint); font-size:.85rem; }
+.pyl-start-steps li > span { color:var(--pyl-muted); }
+.pyl-activity-region { min-width:0; scroll-margin-top:16px; }
+.pyl-learning-status { margin-block:12px; }
+.pyl-course-picker { display:flex; align-items:center; gap:7px; margin-block:10px; }
+.pyl-course-select { flex:0 1 360px; min-width:0; }
+.pyl-course-select select { width:100%; min-width:0; min-height:40px; }
+.pyl-course-picker p { margin-inline-start:3px; color:var(--pyl-muted); font-size:.8rem; white-space:nowrap; }
+.pyl-layout-settings { position:relative; }
+.pyl-layout-settings > summary { display:flex; align-items:center; gap:6px; min-height:40px; padding:6px 10px; border:1px solid var(--pyl-border); border-radius:8px; background:var(--pyl-paper); cursor:pointer; font-size:.85rem; font-weight:650; }
+.pyl-layout-settings > .pyl-panel { position:absolute; inset-inline-start:0; top:calc(100% + 4px); z-index:4; width:200px; box-shadow:0 6px 20px #0002; }
+.pyl-revision-list { display:grid; gap:6px; }
+.pyl-revision-list li { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.pyl-guide nav,.pyl-stack { display:grid; gap:10px; }
+.pyl-guide nav { gap:4px; margin-block:8px; }
+.pyl-guide nav button { text-align:left; justify-content:space-between; background:transparent; border:0; }
+.python-lab label { display:grid; gap:3px; font-weight:600; font-size:.84rem; }
+.python-lab textarea,.python-lab input:not([type="radio"]):not([type="range"]),.python-lab select { border:1px solid var(--pyl-border); border-radius:7px; padding:6px; background:var(--pyl-paper); max-width:100%; }
+.python-lab textarea,.python-lab input[type="range"] { width:100%; }
+.python-lab .pyl-choice { display:flex; gap:8px; align-items:center; padding:5px; }
+.python-lab pre { white-space:pre-wrap; padding:8px; border-radius:6px; background:var(--pyl-tint); overflow-wrap:anywhere; }
+.pyl-editor { overflow:hidden; border:1px solid var(--pyl-border); border-radius:8px; }
+.pyl-run-toolbar { position:sticky; top:var(--pyl-scroll-top); z-index:2; grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:5px 10px; padding:5px 8px; background:var(--pyl-paper); border:1px solid var(--pyl-border); border-radius:8px; }
+.pyl-run-toolbar > .pyl-actions:empty { display:none; }
+.pyl-run-toolbar span { color:var(--pyl-muted); font-size:.85rem; }
+.pyl-run-error { grid-column:1 / -1; margin:0; padding:8px 10px; border:1px solid var(--pyl-border); border-radius:8px; background:var(--pyl-paper); }
+.pyl-trace-heading { justify-content:space-between; }
+.pyl-trace-heading h3,.pyl-editor-bar { scroll-margin-top:calc(var(--pyl-scroll-top) + 80px); }
+.python-lab .pyl-trace-source { margin:0; padding:4px; }
+.pyl-trace-source > span { display:grid; grid-template-columns:3ch minmax(0,1fr); gap:6px; padding:3px 5px; }
+.pyl-trace-source > span[aria-current="step"] { border-inline-start:3px solid currentColor; border-radius:4px; background:var(--pyl-paper); }
+.pyl-trace-source code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.pyl-activity-nav { margin-inline-start:auto; gap:5px; }
+.pyl-understanding-input { width:100%; min-height:96px; max-height:360px; resize:vertical; font-family:ui-monospace,monospace; line-height:1.55; }
+.pyl-answer-help { margin-top:6px; font-size:.75rem; color:var(--pyl-muted); }
+.pyl-run-results { max-height:clamp(90px, 24dvh, 210px); overflow:auto; padding:8px; border:1px solid var(--pyl-border); border-radius:8px; }
+.pyl-run-results details + details { margin-top:4px; }
+.pyl-editor-bar { padding:4px 8px; background:var(--pyl-tint); }
+.pyl-gap { padding:8px; border-bottom:1px solid var(--pyl-border); }
+.pyl-editor-line { background:#4ba67d55; }
+.pyl-message { white-space:pre-wrap; }
+.pyl-blocks li,.pyl-memory > div,.pyl-evidence > div { padding:8px; border:1px solid var(--pyl-border); border-radius:8px; }
+.pyl-blocks li { display:grid; gap:6px; margin-bottom:5px; }
+.pyl-memory,.pyl-evidence { display:grid; gap:6px; grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr)); }
+.pyl-memory [data-changed="true"] { background:var(--pyl-tint); }
+.pyl-values { display:inline-flex; flex-wrap:wrap; gap:4px; }
+.pyl-value { display:inline-flex; gap:4px; align-items:center; padding:2px 5px; border:1px solid var(--pyl-border); border-radius:5px; }
+.pyl-value small { color:var(--pyl-muted); }
+.pyl-evidence dd { display:grid; }
+.pyl-mobile { display:none; }
+.pyl-activity[data-expanded="true"] { position:fixed; inset:8px; overflow:auto; z-index:120; padding:8px; background:var(--pyl-paper); }
+@media(max-width:1100px) {
+  .pyl-layout[data-guide="true"],.pyl-activity { grid-template-columns:minmax(0,1fr); }
+  .pyl-guide nav { grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); }
+  .pyl-layout-settings { display:none; }
+  .pyl-mobile { display:flex; }
+  .pyl-activity[data-mobile="activity"] .pyl-detail,.pyl-activity[data-mobile="details"] .pyl-main { display:none; }
+}
+@media(max-width:760px) {
+  .pyl-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+  .pyl-heading h1 { font-size:clamp(18px,5vw,23px); }
+  .pyl-heading .pyl-kicker { font-size:.72rem; }
+  .python-lab .pyl-header-menu { display:inline-flex; width:42px; padding:0; }
+  .pyl-header-actions { display:none; position:absolute; inset-inline-end:0; top:calc(100% + 4px); z-index:5; width:165px; padding:6px; background:var(--pyl-paper); border:1px solid var(--pyl-border); border-radius:9px; box-shadow:0 6px 20px #0002; }
+  .pyl-header-actions[data-open="true"] { display:grid; }
+  .pyl-header-actions button { justify-content:flex-start; }
+  .pyl-course-picker { gap:5px; margin-block:8px; }
+  .pyl-course-select { flex:1 1 0; }
+  .pyl-course-select select { text-overflow:ellipsis; font-size:.82rem; }
+  .pyl-course-picker button { gap:4px; padding-inline:7px; }
+  .pyl-course-count-label { display:none; }
+  .pyl-run-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:4px; }
+  .pyl-run-toolbar > div.pyl-actions { display:contents; }
+  .pyl-run-toolbar > div.pyl-actions > button { justify-self:start; }
+  .pyl-run-toolbar .pyl-activity-nav { grid-column:2; grid-row:1; }
+  .pyl-run-toolbar .pyl-actions { gap:4px; }
+  .python-lab .pyl-run-toolbar button { min-height:36px; padding:5px 7px; font-size:.77rem; }
+}
+
+.pyl-journey {max-width:1440px;margin:0 auto;padding:20px 0 40px;}
+.pyl-journey h1 {font-size:clamp(24px,3vw,36px);font-weight:800;}
+.pyl-journey h2 {font-size:1.2rem;font-weight:750;}
+.pyl-journey h3 {font-weight:700;}
+.pyl-journey p,.pyl-journey li {font-size:.9rem;line-height:1.6;}
+.pyl-journey summary,.pyl-lesson-overview summary {cursor:pointer;font-weight:700;}
+.pyl-stage-grid {display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));}
+.pyl-roadmap {display:grid;gap:14px;margin-top:12px;}
+.pyl-roadmap button {text-align:left;justify-content:flex-start;}
+.pyl-journey select,.pyl-journey input {display:block;max-width:100%;min-height:42px;border:1px solid var(--pyl-border);border-radius:8px;padding:8px;background:var(--pyl-paper);color:var(--pyl-ink);}
+.pyl-journey pre {white-space:pre-wrap;padding:10px;background:var(--pyl-tint);}
+.pyl-muted {color:var(--pyl-muted);}
+.pyl-lesson-overview {overflow-wrap:anywhere;}
+@media(max-width:1000px){.pyl-stage-grid{grid-template-columns:1fr;}}
+
+/* The journey catalogue has its own editorial card layout. */
+.python-lab[data-view="journey"] {background:radial-gradient(ellipse at 0 0,#e4f0e7 0,transparent 38%),#f5f7f5;padding:20px clamp(14px,3vw,48px) 40px;}
+.pyl-journey {max-width:1360px;gap:26px;padding:0 0 24px;}
+.pyl-journey-hero {position:relative;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:36px;min-height:290px;padding:36px 44px;border:1px solid #dbe6dd;border-radius:28px;background:linear-gradient(115deg,#edf5ec,#fafcf7 58%,#e5f0e7);overflow:hidden;}
+.pyl-journey-eyebrow {display:inline-flex;align-items:center;gap:7px;font-size:.7rem;font-weight:700;letter-spacing:.04em;color:#427553;}
+.pyl-journey .pyl-hero-copy h1 {margin:14px 0;font-size:clamp(30px,3.7vw,49px);font-weight:800;letter-spacing:-.055em;line-height:1.08;color:#183b2b;}
+.pyl-hero-copy>p {max-width:440px;color:#607268;line-height:1.7;font-size:.88rem;}
+.pyl-hero-stats {display:flex;flex-wrap:wrap;gap:12px 19px;margin-top:22px;}
+.pyl-hero-stats>span {display:flex;align-items:center;gap:5px;font-size:.72rem;color:#567461;}
+.pyl-hero-stats strong {color:#224c33;}
+.pyl-hero-art {position:relative;padding:16px 0 28px;min-width:0;}
+.pyl-orbit {position:absolute;inset:-55px 0 -50px 50px;border:1px solid #bacfc17a;border-radius:50%;transform:rotate(-25deg);}
+.pyl-orbit-two {inset:-20px -50px -35px 15px;transform:rotate(25deg);}
+.pyl-hero-code {position:relative;background:#18382c;color:#e3eee7;border:1px solid #52725c;border-radius:14px;transform:rotate(-2deg);box-shadow:0 22px 45px #284b3020;overflow:hidden;}
+.pyl-code-toolbar {display:flex;align-items:center;gap:5px;padding:13px 16px;border-bottom:1px solid #ffffff13;}
+.pyl-code-toolbar>span {width:7px;height:7px;border-radius:50%;background:#e89d83;}
+.pyl-code-toolbar>span:nth-child(2){background:#d4c384;}.pyl-code-toolbar>span:nth-child(3){background:#8cbf9b;}
+.pyl-code-toolbar small {margin-left:10px;font-size:.62rem;font-family:monospace;color:#9db5a6;}
+.pyl-journey .pyl-hero-code pre {margin:0;padding:23px 22px 25px;background:none;font-size:clamp(10px,1vw,13px);line-height:1.8;white-space:pre-wrap;}
+.pyl-code-comment {color:#8eaf9b;}.pyl-code-purple{color:#d0b7eb;}.pyl-code-gold{color:#efd493;}.pyl-code-green{color:#a3dbab;}
+.pyl-code-caret {display:inline-block;width:6px;height:13px;margin-left:4px;background:#c7e5b2;vertical-align:middle;}
+.pyl-code-output {padding:10px 18px;background:#102b20;font-family:monospace;font-size:.64rem;color:#bdd8c4;}.pyl-code-output>span{margin-right:8px;color:#95d5a3;}
+.pyl-art-tag {position:absolute;right:14px;bottom:8px;display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #d9e5d5;border-radius:10px;background:#fffef7;color:#436647;font-size:.7rem;font-weight:650;box-shadow:0 8px 25px #243b2110;transform:rotate(3deg);}
+.pyl-journey-controls {display:flex;align-items:center;gap:15px;padding:19px 22px;border:1px solid #e0e6e1;border-radius:17px;background:var(--pyl-paper);box-shadow:0 5px 18px #263d2b04;}
+.pyl-approach-icon {display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:13px;background:#edf4ed;color:#43764e;}
+.pyl-approach-copy {flex:1;min-width:0;}.pyl-approach-copy label {display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:.8rem;font-weight:700;}
+.pyl-journey .pyl-approach-copy select {display:inline-block;min-height:30px;padding:3px 23px 3px 8px;border-color:#dce6df;border-radius:7px;color:#42614d;font-size:.72rem;font-weight:600;}
+.pyl-journey .pyl-approach-copy p {margin-top:4px;font-size:.71rem;color:var(--pyl-muted);}
+.python-lab .pyl-journey-controls button {font-size:.71rem;min-height:40px;border-radius:9px;padding:9px 13px;}
+.python-lab .pyl-journey-controls .pyl-primary {background:#234f38;color:#fff;border-color:#234f38;}.python-lab .pyl-journey-controls .pyl-resume {border-color:transparent;color:var(--pyl-muted);}
+.pyl-stage-heading {display:flex;align-items:end;justify-content:space-between;gap:16px;margin:9px 0 -9px;}
+.pyl-section-eyebrow {font-size:.58rem;letter-spacing:.13em;font-weight:750;color:var(--pyl-muted);}
+.pyl-journey .pyl-stage-heading h2 {margin-top:6px;font-size:clamp(19px,2vw,25px);letter-spacing:-.035em;}
+.pyl-journey .pyl-stage-heading>p {text-align:right;color:var(--pyl-muted);font-size:.71rem;line-height:1.7;}
+.pyl-stage-grid {gap:20px;align-items:start;}
+.pyl-stage-card {--stage-accent:#317755;--stage-cover:#eaf4eb;--stage-border:#d9e9db;--stage-code:#547c60;display:flex;flex-direction:column;border:1px solid #dfe6e0;border-radius:20px;background:var(--pyl-paper);overflow:hidden;box-shadow:0 7px 20px #203b2806;transition:box-shadow .2s,border-color .2s,transform .2s;min-width:0;}
+.pyl-stage-card[data-stage="2"] {--stage-accent:#426caa;--stage-cover:#eaf0fa;--stage-border:#d7e3f4;--stage-code:#5f7faa;}
+.pyl-stage-card[data-stage="3"] {--stage-accent:#8062ac;--stage-cover:#f1ebf8;--stage-border:#e4d9f0;--stage-code:#937bad;}
+.pyl-stage-card:hover {transform:translateY(-3px);border-color:var(--stage-border);box-shadow:0 13px 30px #203b2810;}
+.pyl-stage-card[data-recommended="true"] {border-color:#9cbea4;box-shadow:0 0 0 3px #e2ece3,0 7px 20px #203b2806;}
+.pyl-stage-cover {background:linear-gradient(140deg,var(--stage-cover),color-mix(in srgb,var(--stage-cover),white 35%));border-bottom:1px solid var(--stage-border);padding:18px 20px 0;overflow:hidden;}
+.pyl-stage-topline {display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.pyl-stage-number {font-size:.58rem;letter-spacing:.14em;color:var(--stage-accent);font-weight:800;}
+.pyl-suggested-badge {display:flex;align-items:center;gap:4px;border:1px solid #b3d2b8;border-radius:20px;background:#ffffffb0;padding:4px 7px;font-size:.56rem;font-weight:700;color:#477957;}
+.pyl-stage-visual {position:relative;display:flex;align-items:center;gap:15px;padding:22px 0 26px;min-height:112px;}
+.pyl-stage-symbol {display:grid;place-items:center;flex-shrink:0;width:58px;height:58px;border:1px solid var(--stage-border);border-radius:17px;background:#ffffffbd;color:var(--stage-accent);box-shadow:0 5px 14px #203b2805;transform:rotate(-5deg);}
+.pyl-stage-card[data-stage="2"] .pyl-stage-symbol {transform:rotate(5deg);}
+.pyl-journey .pyl-stage-visual pre {position:relative;margin:0;padding:0;background:none;color:var(--stage-code);font-size:.59rem;line-height:1.85;letter-spacing:-.025em;}
+.pyl-mini-comment {opacity:.7;}.pyl-stage-watermark {position:absolute;right:-9px;bottom:-37px;font-size:130px;font-weight:900;letter-spacing:-.08em;line-height:1;color:var(--stage-accent);opacity:.055;}
+.pyl-stage-body {display:flex;flex-direction:column;gap:18px;padding:22px;}
+.pyl-journey .pyl-stage-title h2 {font-size:1.27rem;letter-spacing:-.035em;line-height:1.25;}
+.pyl-journey .pyl-stage-title p {font-size:.77rem;color:var(--pyl-muted);line-height:1.65;margin-top:9px;min-height:60px;}
+.pyl-stage-meta {display:flex;gap:9px;flex-wrap:wrap;}.pyl-stage-meta>span {display:flex;align-items:center;gap:4px;font-size:.6rem;background:var(--stage-cover);color:var(--stage-accent);padding:5px 7px;border-radius:6px;}
+.pyl-stage-objectives h3 {font-size:.73rem;}.pyl-stage-objectives ul {display:grid;gap:9px;margin-top:11px;}.pyl-stage-objectives li {display:flex;align-items:start;gap:7px;list-style:none;}
+.pyl-journey .pyl-stage-objectives li {font-size:.73rem;line-height:1.55;color:var(--pyl-muted);}.pyl-stage-objectives svg {flex-shrink:0;margin-top:2px;color:var(--stage-accent);}
+.pyl-stage-objectives {min-height:148px;}
+.pyl-stage-project {display:flex;gap:10px;align-items:start;background:var(--stage-cover);padding:13px;border-radius:10px;min-height:81px;}
+.pyl-project-icon {margin-top:3px;color:var(--stage-accent);}.pyl-stage-project .pyl-section-eyebrow{font-size:.52rem;color:var(--stage-accent);}
+.pyl-journey .pyl-stage-project p {margin-top:4px;font-size:.72rem;font-weight:650;line-height:1.5;}
+.pyl-stage-prerequisites {display:grid;gap:10px;min-height:114px;}.pyl-journey .pyl-stage-prerequisites p {font-size:.67rem;color:var(--pyl-muted);line-height:1.55;}.pyl-stage-prerequisites strong {display:block;color:var(--pyl-ink);font-size:.64rem;margin-bottom:3px;}
+.pyl-stage-plan {border-top:1px solid var(--pyl-border);padding-top:14px;}.pyl-stage-plan summary {font-size:.72rem;color:var(--stage-accent);padding-block:4px;}
+.pyl-journey .pyl-outcome {display:flex;align-items:start;gap:7px;margin-top:12px;padding:10px;border-radius:8px;background:var(--stage-cover);font-size:.7rem;}.pyl-outcome svg{flex-shrink:0;margin-top:3px;}
+.pyl-roadmap {gap:14px;}.python-lab .pyl-roadmap button {border:0;padding:0;min-height:32px;color:var(--stage-accent);font-size:.73rem;background:transparent;}
+.pyl-journey .pyl-roadmap p {font-size:.68rem;color:var(--pyl-muted);}.pyl-roadmap small {display:block;margin-top:3px;font-size:.61rem;opacity:.65;}
+.pyl-stage-footer {margin-top:auto;display:grid;gap:12px;}.python-lab .pyl-stage-start {display:flex;justify-content:space-between;width:100%;padding:12px 14px;min-height:45px;border-radius:9px;background:var(--stage-accent);border-color:var(--stage-accent);color:#fff;font-size:.72rem;transition:filter .2s;}.python-lab .pyl-stage-start:hover {filter:brightness(.92);}
+.pyl-stage-progress>span {font-size:.64rem;color:var(--pyl-muted);}.pyl-stage-progress>div {height:4px;margin-top:6px;background:var(--stage-cover);border-radius:5px;overflow:hidden;}.pyl-stage-progress>div>span{display:block;height:100%;background:var(--stage-accent);}
+.pyl-readiness {border-radius:14px;padding:18px 22px;background:var(--pyl-paper);}.pyl-readiness summary {font-size:.8rem;color:var(--pyl-muted);}.pyl-readiness form {margin-top:20px;max-width:650px;}.pyl-readiness form label {font-size:.8rem;}
+.pyl-journey .pyl-journey-footnote {display:flex;justify-content:center;align-items:center;gap:7px;text-align:center;font-size:.68rem;color:var(--pyl-muted);}
+.python-lab[data-theme="dark"][data-view="journey"] {background:#132019;}.python-lab[data-theme="dark"] .pyl-journey-hero{background:linear-gradient(115deg,#233c2b,#1b2923);border-color:#3b5449;}.python-lab[data-theme="dark"] .pyl-hero-copy h1{color:#e6f1e9;}.python-lab[data-theme="dark"] .pyl-hero-copy>p,.python-lab[data-theme="dark"] .pyl-hero-stats>span,.python-lab[data-theme="dark"] .pyl-hero-stats strong{color:#bbcfbe;}
+.python-lab[data-theme="dark"] .pyl-stage-card{border-color:#3b5449;--stage-cover:#263e30;--stage-border:#3b5449;--stage-accent:#91c4a1;--stage-code:#b0cbb8;}.python-lab[data-theme="dark"] .pyl-stage-card[data-stage="2"]{--stage-cover:#253348;--stage-accent:#a2bee6;--stage-border:#3b4f6c;--stage-code:#b0c1db;}.python-lab[data-theme="dark"] .pyl-stage-card[data-stage="3"]{--stage-cover:#382e46;--stage-accent:#cbb1e9;--stage-border:#544167;--stage-code:#c5afd9;}
+.python-lab[data-theme="dark"] .pyl-stage-symbol{background:#1b2923;}.python-lab[data-theme="dark"] .pyl-stage-card[data-recommended="true"]{box-shadow:0 0 0 3px #2e4836;}.python-lab[data-theme="dark"] .pyl-journey-controls{border-color:#3b5449;}.python-lab[data-theme="dark"] .pyl-stage-start{color:#16231b;}
+@media(max-width:1100px){.pyl-journey-hero{padding:28px;gap:20px;}.pyl-journey-controls{flex-wrap:wrap;}.pyl-journey-controls>.pyl-actions{margin-left:61px;}.pyl-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;}.pyl-stage-body{padding:17px;}.pyl-stage-visual pre{display:none;}.pyl-stage-visual{justify-content:center;}.pyl-stage-title{min-height:140px;}}
+@media(max-width:800px){.pyl-stage-grid{grid-template-columns:1fr;}.pyl-stage-visual pre{display:block;}.pyl-stage-visual{justify-content:start;}.pyl-stage-body{padding:22px;}.pyl-stage-title,.pyl-stage-objectives,.pyl-stage-prerequisites{min-height:0;}.pyl-stage-visual{padding-block:18px;min-height:95px;}.pyl-stage-cover{padding-top:15px;}.pyl-journey-hero{grid-template-columns:1fr;}.pyl-hero-art{display:none;}.pyl-stage-heading>p{display:none;}.pyl-journey{gap:21px;}.pyl-journey .pyl-hero-copy h1{font-size:39px;}}
+@media(max-width:480px){.python-lab[data-view="journey"]{padding:12px 10px 28px;}.pyl-journey-hero{padding:25px 21px;border-radius:20px;}.pyl-journey .pyl-hero-copy h1{font-size:34px;}.pyl-hero-stats{gap:10px;font-size:.65rem;}.pyl-journey-controls{padding:16px;gap:10px;}.pyl-approach-icon{width:38px;height:38px;}.pyl-journey-controls>.pyl-actions{margin-left:0;width:100%;}.pyl-journey-controls .pyl-primary{flex:1;}.pyl-stage-heading{margin-top:5px;}.pyl-journey-footnote{align-items:start!important;}.pyl-journey-footnote svg{flex-shrink:0;}}
+@media(prefers-reduced-motion:reduce){.pyl-stage-card,.pyl-stage-start{transition:none;}.pyl-stage-card:hover{transform:none;}}
+
+.pyl-stage-topline {min-height:25px;}
+@media(max-width:480px){.pyl-journey-controls>.pyl-actions{display:grid;grid-template-columns:1fr;gap:6px;}.python-lab .pyl-journey-controls button{width:100%;white-space:nowrap;min-height:43px;}.pyl-journey-controls .pyl-primary{grid-row:1;}.pyl-journey .pyl-stage-title p{min-height:0;}}
+
+.pyl-celebration {position:fixed;z-index:150;right:24px;bottom:24px;display:flex;align-items:center;gap:13px;width:min(410px,calc(100vw - 32px));padding:18px 16px;border:1px solid #bbdec8;border-radius:17px;background:linear-gradient(120deg,#f0faf2,#fffdf2);color:#234d36;box-shadow:0 14px 45px #1f4b3426;animation:pyl-celebration-arrive .32s cubic-bezier(.2,.8,.3,1);}
+.pyl-celebration-medal {display:grid;place-items:center;flex-shrink:0;width:48px;height:48px;border:1px solid #edcf76;border-radius:50%;background:#fff1bf;color:#b57c16;animation:pyl-star-pop .55s cubic-bezier(.2,.8,.3,1);}
+.pyl-celebration strong {display:flex;align-items:center;gap:6px;font-size:.88rem;}.pyl-celebration p {margin-top:5px;font-size:.75rem;line-height:1.5;color:#52735d;}
+.python-lab .pyl-celebration>button {align-self:flex-start;min-height:28px;width:28px;flex-shrink:0;padding:3px;border:0;background:transparent;color:#55745e;}
+.pyl-celebration-confetti {position:absolute;inset:0;pointer-events:none;overflow:visible;}
+.pyl-celebration-confetti i {position:absolute;left:18%;top:40%;width:6px;height:9px;border-radius:2px;background:#62a882;opacity:0;animation:pyl-confetti-burst 1.1s ease-out forwards;animation-delay:calc(var(--piece)*18ms);--spread:calc((var(--piece) - 5.5)*21px);}
+.pyl-celebration-confetti i:nth-child(3n){background:#e2ba51;}.pyl-celebration-confetti i:nth-child(3n+1){background:#8a8ac4;}.pyl-celebration-confetti i:nth-child(2n){border-radius:50%;width:6px;height:6px;}
+@keyframes pyl-celebration-arrive {from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes pyl-star-pop {0%{transform:scale(.5) rotate(-20deg);}65%{transform:scale(1.15) rotate(8deg);}100%{transform:scale(1) rotate(0);}}
+@keyframes pyl-confetti-burst {0%{opacity:0;transform:translate(0,0) rotate(0);}15%{opacity:1;}60%{opacity:1;}100%{opacity:0;transform:translate(var(--spread),-95px) rotate(calc(var(--piece)*57deg));}}
+@media(max-width:600px){.pyl-celebration{right:16px;bottom:max(16px,env(safe-area-inset-bottom));gap:10px;padding:14px 12px;}.pyl-celebration-medal{width:40px;height:40px;}}
+@media(prefers-reduced-motion:reduce){.pyl-celebration,.pyl-celebration-medal{animation:none;}.pyl-celebration-confetti{display:none;}}
+
+/* Keep success feedback in view, even when checking from the sticky toolbar. */
+.pyl-celebration {left:50%;right:auto;top:max(84px,18dvh);bottom:auto;translate:-50% 0;width:min(460px,calc(100vw - 32px));padding:22px 19px;box-shadow:0 18px 65px #1f4b3438;}
+.pyl-celebration strong {font-size:1.08rem;}.pyl-celebration p {font-size:.82rem;}.pyl-celebration-medal {width:58px;height:58px;}
+.pyl-celebration-confetti {inset:-45px -25px -30px;overflow:hidden;border-radius:24px;}
+.pyl-celebration-confetti i {left:calc(5% + var(--piece)*3.3%);top:8px;width:7px;height:12px;--spread:calc((var(--piece) - 13.5)*7px);animation:pyl-confetti-shower 1.9s cubic-bezier(.1,.6,.5,1) both;animation-delay:calc(var(--piece)*24ms);}
+@keyframes pyl-confetti-shower {0%{opacity:0;transform:translate(0,-15px) rotate(0);}12%{opacity:1;}65%{opacity:1;}100%{opacity:0;transform:translate(var(--spread),190px) rotate(calc(var(--piece)*47deg));}}
+@media(max-width:600px){.pyl-celebration{left:50%;right:auto;top:100px;bottom:auto;padding:17px 14px;}.pyl-celebration-medal{width:46px;height:46px;}.pyl-celebration strong{font-size:.95rem;}}
+@media(prefers-reduced-motion:reduce){.pyl-celebration,.pyl-celebration-medal,.pyl-celebration-confetti i{animation:none;}.pyl-celebration-confetti{display:none;}}
+
+.pyl-current-location {display:flex;align-items:center;gap:18px;padding:23px;border:1px solid #b7d5c0;border-radius:18px;background:linear-gradient(110deg,var(--pyl-paper),var(--pyl-tint));box-shadow:0 5px 18px #203b2805;}
+.pyl-current-icon {display:grid;place-items:center;width:54px;height:54px;flex-shrink:0;border-radius:15px;background:var(--pyl-tint);color:var(--pyl-accent);}
+.pyl-current-copy {flex:1;min-width:0;}.pyl-journey .pyl-current-copy h2 {font-size:1.15rem;margin:5px 0;letter-spacing:-.02em;}.pyl-journey .pyl-current-stage {margin-top:5px;font-size:.74rem;color:var(--pyl-accent);font-weight:650;}.pyl-journey .pyl-current-activity {font-size:.72rem;color:var(--pyl-muted);}
+.pyl-current-progress {display:grid;gap:9px;min-width:210px;}.pyl-current-progress>span {font-size:.68rem;color:var(--pyl-muted);}.pyl-current-progress progress {width:100%;height:6px;accent-color:var(--pyl-accent);}.python-lab .pyl-current-progress button {justify-content:space-between;font-size:.76rem;}
+.pyl-stage-badges {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;}.pyl-stage-topline {flex-wrap:wrap;}.pyl-current-badge {padding:4px 7px;border-radius:20px;background:var(--stage-accent);color:var(--pyl-paper);font-size:.56rem;font-weight:750;}
+.pyl-current-lesson-label {display:inline-flex;margin:4px 0;padding:3px 6px;border-radius:5px;background:var(--stage-cover);color:var(--stage-accent);font-size:.6rem;font-weight:700;}.pyl-roadmap li[data-current="true"] {border-left:3px solid var(--stage-accent);padding-left:10px;}
+@media(max-width:760px){.pyl-current-location{flex-wrap:wrap;gap:12px;padding:18px;}.pyl-current-icon{width:42px;height:42px;}.pyl-current-progress{width:100%;min-width:0;}.pyl-current-copy{flex-basis:calc(100% - 60px);}}
+
+/* Keep the lesson, rather than secondary controls, above the fold. */
+.pyl-heading { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; padding-block:6px; }
+.pyl-heading h1 { margin:0; font-size:clamp(18px,1.7vw,24px); }
+.python-lab .pyl-header-menu { display:inline-flex; width:auto; min-height:36px; padding:5px 9px; }
+.pyl-header-actions { display:none; position:absolute; inset-inline-end:0; top:calc(100% + 4px); z-index:12; width:min(240px,calc(100vw - 32px)); max-height:70dvh; overflow:auto; padding:8px; background:var(--pyl-paper); border:1px solid var(--pyl-border); border-radius:9px; box-shadow:0 8px 24px #0002; }
+.pyl-header-actions[data-open="true"] { display:grid; gap:5px; }
+.pyl-header-actions button { justify-content:flex-start; }
+.pyl-course-picker { flex-wrap:wrap; gap:6px; margin-block:4px 8px; }
+.pyl-course-select { flex:0 1 300px; }
+.pyl-course-picker p { margin:0 0 0 auto; }
+.pyl-layout,.pyl-activity { gap:8px; }
+.pyl-panel { padding:10px; }
+.pyl-journey { gap:14px; }
+.pyl-journey-controls { gap:10px; padding:10px 14px; border-radius:12px; flex-wrap:wrap; }
+.pyl-current-location { gap:12px; padding:12px 14px; border-radius:12px; }
+.pyl-current-icon { width:36px; height:36px; border-radius:10px; }
+.pyl-current-progress { gap:5px; min-width:180px; }
+@media(min-width:761px) {
+  .python-lab button,.pyl-course-select select,.pyl-layout-settings>summary { min-height:34px; padding-block:5px; font-size:12px; }
+  .pyl-heading .pyl-header-menu { min-height:34px; }
+  .pyl-current-copy h2 { margin-block:2px; }
+}
+@media(max-width:760px) {
+  .python-lab .pyl-header-menu { min-height:44px; }
+  .pyl-header-actions button { min-height:44px; }
+  .pyl-course-select { flex:1 1 100%; }
+  .pyl-course-picker p { font-size:11px; }
+}
+@media(pointer:coarse) {
+  .python-lab button,.pyl-course-select select,.pyl-layout-settings>summary { min-height:44px; }
+}

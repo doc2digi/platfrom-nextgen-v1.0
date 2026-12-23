@@ -1,0 +1,19 @@
+# Decision register
+
+Planning decisions accepted by the owner: institution workspaces; host and co-host; recurring classes and batches; private/institution/platform sharing; verified guest linking; physical and online with external meeting tools; optional independent browsing; host-unlocked experiments; hybrid editor; 500 participants; reconnect and caching; host-controlled post-session access; approved teachers; attendance/assessment/certificates; future paid events; internet mandatory initially, offline later.
+
+Architecture decisions from V1.1: modular monolith; clean boundaries; shared versioned asset library; immutable revisions; hybrid storytelling; unified runtime; separate presentation/event/session; authoritative revisioned state; deterministic local playback; mobile-first learner; portable adapters; VLearn embed; PPTX import; Python Lab adapter (ADR-024). V0.5 supersedes the legacy Interactive Studio implementation decision: remove that implementation and defer a simpler three-format JSON Studio to a future release (ADR-027). See PDF for the original numbered register. Firebase RTDB, conversion service and final package extraction remain provisional until technical validation.
+
+## Foundation decision F-001: conservative migration
+Create a new repository from the supplied snapshot. Preserve source paths and existing dependency lock, remove verified generated clutter and one unreferenced duplicate, introduce a dependency-free shared contract package. Do not pretend root src is obsolete. Defer deeper pruning to tested module-by-module work. Consequence: some legacy source remains; this is safer than a destructive rewrite without a runnable baseline.
+
+## F-002: Training product isolation
+Retain the existing Training workspace and API without extracting product-specific business rules prematurely. Share only existing Firebase client configuration and workspace dependencies. Use a separate named-database deployment configuration; do not change default database rules. New Training features deferred.
+
+## ADR-028: Academy clean slate
+**Status:** Accepted 2026-12-22. **Decision:** Start Academy with an empty learning-content library; do not migrate legacy courses, labs, capsules, Python curriculum, assessments, interactive templates, or dependent learner records. Retain identity and business data. All future interactive content uses Unified Learning Runtime; AI Labs is an empty catalogue without its own renderer. Future Interactive Studio is constrained to Visual Story, Interactive Simulation and Interactive Story, and is not part of this task.
+
+**Consequences:** Firebase cleanup must inventory exact documents, nested collections, references, dependent records and Storage objects in the explicitly selected Academy database/project. Export a backup before deletion, present counts and paths for owner approval, then delete only approved records and verify. No production data command is allowed before this review. Content-empty UI must remain usable, while reusable authoring, player, Python runtime and shared infrastructure remain in place. The P02 release report tracks acceptance of the runtime vertical slice.
+
+## F-004: P03 teacher-first Interactive Studio
+**Status:** Owner approved and implemented; local acceptance complete, approved development backend acceptance pending. Replace the retired legacy designer with three declarative asset formats, reviewed simulation models and the shared P02 RuntimeHost. Curated template assets are draft starters, not seeded user content. Publish append-only revisions with private, institution or platform scope; private notes never enter the learner payload. Formative checks are not trusted assessments. See [P03 architecture](interactive-studio.md). This supersedes only the earlier deferral, not legacy content retirement.

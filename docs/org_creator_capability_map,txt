@@ -1,0 +1,191 @@
+Organization Creator Capability Map
+1. Organization context
+The creator must always know which organization they are working within.
+They should be able to:
+- See the organization name and branding.
+- See their organization-specific role/title.
+- Access only organization-owned lessons and learner data.
+- Avoid seeing platform-wide or unrelated organization data.
+- Switch context only if the product eventually supports multiple organizations.
+Production requirement: every creator request must be scoped by authenticated user membership and orgId, not only by client-side filtering.
+2. Creator home/dashboard
+The creator needs a starting point that answers:
+- What should I work on next?
+- Which lessons are incomplete?
+- What has recently changed?
+- How many credits are available?
+- How are learners performing?
+Current intended surfaces:
+- Creator home
+- Recent projects
+- Resume editing
+- Credits snapshot
+- Analytics entry points
+- Create lesson CTA
+3. Create a lesson
+The creator should be able to:
+1. Start a new lesson.
+2. Choose YouTube or uploaded video.
+3. Enter title, description, and thumbnail.
+4. Select organization visibility.
+5. Save the lesson as a draft.
+6. See clear processing progress.
+7. Recover from processing failures.
+Production requirement: a failed or abandoned creation must not leave an unusable or misleading project record.
+4. Process video and transcript
+The creator needs visibility into:
+- Upload/import progress.
+- Transcript generation.
+- Chapter detection.
+- AI processing status.
+- Processing errors.
+- Whether the lesson is ready to edit.
+The creator should be able to leave and return without losing state.
+5. Edit lesson content
+The creator should be able to edit:
+- Lesson metadata.
+- Video source.
+- Thumbnail.
+- Chapters.
+- Instructor notes.
+- Questions and interactions.
+- Interaction timing.
+- Correct answers and feedback.
+- Whether an interaction is active.
+- Whether an interaction pauses or gates playback.
+The editor must clearly distinguish between:
+- Draft content.
+- Disabled interactions.
+- Published content.
+- Changes not yet published.
+6. Generate interactions with AI
+The creator should be able to:
+1. Configure generation preferences.
+2. Select the transcript or lesson scope.
+3. Choose interaction types and difficulty.
+4. Understand the credit cost before generation.
+5. Start generation.
+6. Review generated questions.
+7. Accept, edit, reject, or regenerate individual items.
+8. Handle partial generation or AI failure.
+Production requirement: AI-generated content is never published automatically without creator review.
+7. Preview as learner
+This is a critical capability.
+The creator should be able to experience the lesson exactly as a learner will:
+- Video playback.
+- Timestamped interactions.
+- Blocking questions.
+- Answer validation.
+- Feedback.
+- Chapters.
+- Transcript.
+- Notes.
+- AI tutor, if enabled.
+- Completion summary.
+- Retry behavior.
+The preview must not create real learner analytics or consume learner assignment state.
+8. Publish a lesson
+The creator should be able to:
+- See publishing readiness.
+- Identify missing metadata or invalid interactions.
+- Publish a draft.
+- Unpublish or archive where permitted.
+- Update a published lesson safely.
+- Understand whether edits affect existing learner sessions.
+- Generate a learner share link or embed code.
+Production requirement: publishing must validate the lesson server-side, not rely only on disabled buttons in the UI.
+9. Share, embed, and distribute
+The creator should be able to:
+- Copy a learner link.
+- Copy iframe embed code.
+- See the lesson’s publication status.
+- Share the lesson with organization learners.
+- Embed it in an LMS or internal portal.
+- Understand whether the link is public, organization-only, or assignment-only.
+The access model must be explicit. A creator should never accidentally expose an organization lesson publicly.
+10. Invite and assign learners
+The creator currently has permission to invite learners, so this needs a defined workflow:
+1. Add one or more learner emails.
+2. Optionally add name, cohort, department, or group.
+3. Assign one or more lessons.
+4. Send or resend invitations.
+5. See invitation status.
+6. Revoke access when necessary.
+7. Avoid duplicate accounts or conflicting personal accounts.
+This capability must respect the email identity rule: an email cannot simultaneously be an organization learner and a separate personal account.
+11. Monitor learner analytics
+The creator should see analytics only for lessons in their organization scope.
+Useful metrics include:
+- Assigned learners.
+- Started learners.
+- Completion rate.
+- Average score.
+- Time spent.
+- Question-level accuracy.
+- Most-missed checkpoints.
+- Drop-off timestamps.
+- AI tutor usage, if tracked.
+- Learners requiring attention.
+Analytics should support both:
+- Lesson-level performance.
+- Individual learner performance.
+12. Improve lessons from analytics
+The creator’s loop should be:
+Publish → observe learner behavior → identify confusion → improve interaction/content → republish
+
+They should be able to use analytics to identify:
+- Poorly worded questions.
+- Incorrect or ambiguous answers.
+- Difficult timestamps.
+- Chapters where learners drop off.
+- Lessons that need additional explanation.
+13. Credits and AI usage
+An organization creator can use organization credits but cannot manage billing.
+They should be able to:
+- See remaining organization credits.
+- See the estimated cost of AI actions.
+- Receive warnings before expensive operations.
+- Understand why an AI action was blocked.
+- Continue working when credits are unavailable through non-AI editing.
+They should not be able to:
+- Purchase plans.
+- Change organization billing.
+- Modify the organization’s subscription.
+- View unrelated organization financial data.
+14. Learner support and issue resolution
+Because the current permission model gives creators canSupportLearners, they may need to:
+- See learner access issues.
+- Help with lesson access.
+- Review a learner’s completion state.
+- Respond to lesson-specific questions or support tickets.
+- Escalate organization or platform issues.
+This should be separated from general organization administration.
+15. Account and settings
+The creator should be able to manage:
+- Profile information.
+- Display name.
+- Organization title.
+- Playback preferences.
+- Theme.
+- Accessibility settings.
+- Notifications.
+- Sign out.
+They should not be able to change:
+- Organization ownership.
+- Organization billing.
+- Other users’ roles.
+- Platform settings.
+
+
+Acceptance criteria
+This capability is complete when:
+- A creator sees exactly one verified active organization.
+- An archived organization cannot be entered.
+- A creator cannot access another organization by changing orgId in the URL or request body.
+- A creator cannot see another organization’s lessons, learners, analytics, or sessions.
+- A creator can invite learners only.
+- A creator cannot invite or promote admins, creators, or support staff.
+- Organization context is visible in the application shell.
+- Missing organization membership produces a clear access state.
+- All checks work after refresh, sign-out/sign-in, and token renewal.
+- Client-side UI restrictions are backed by server-side enforcement.

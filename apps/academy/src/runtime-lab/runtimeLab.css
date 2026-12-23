@@ -1,0 +1,27 @@
+.runtime-lab {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(.75rem, 3vw, 2rem);
+  overflow-wrap: anywhere;
+}
+.runtime-lab > section, .runtime-lab aside {
+  margin-block: 1rem;
+  padding: .875rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .5rem;
+}
+.runtime-lab-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.runtime-lab button, .runtime-lab select, .runtime-lab input, .runtime-lab textarea {
+  border: 1px solid #64748b;
+  border-radius: .25rem;
+  padding: .35rem;
+  min-height: 2.75rem;
+  max-width: 100%;
+}
+.runtime-lab button:disabled { opacity: .55; }
+.runtime-lab pre { white-space: pre-wrap; }
+.runtime-lab img, .runtime-lab textarea { max-width: 100%; }

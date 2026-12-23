@@ -1,0 +1,10 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Uploads are authorized by the server using single-create signed URLs.
+    // Playback uses per-object download tokens, never a public bucket ACL.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

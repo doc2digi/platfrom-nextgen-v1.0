@@ -1,0 +1,20 @@
+[data-cv-color="#475569"] { color: #475569; }
+[data-cv-color="#78350f"] { color: #78350f; }
+[data-cv-color="#854d0e"] { color: #854d0e; }
+[data-cv-color="#9d174d"] { color: #9d174d; }
+[data-cv-color="#b42318"] { color: #b42318; }
+[data-cv-color="#9a3412"] { color: #9a3412; }
+[data-cv-color="#166534"] { color: #166534; }
+[data-cv-color="#1d4ed8"] { color: #1d4ed8; }
+[data-cv-color="#6b21a8"] { color: #6b21a8; }
+
+mark[data-cv-background] { color: inherit; background: transparent; }
+mark[data-cv-background="#e2e8f0"] { background-color: #e2e8f0; }
+mark[data-cv-background="#efdfd0"] { background-color: #efdfd0; }
+mark[data-cv-background="#fce7f3"] { background-color: #fce7f3; }
+mark[data-cv-background="#fee2e2"] { background-color: #fee2e2; }
+mark[data-cv-background="#ffedd5"] { background-color: #ffedd5; }
+mark[data-cv-background="#dcfce7"] { background-color: #dcfce7; }
+mark[data-cv-background="#dbeafe"] { background-color: #dbeafe; }
+mark[data-cv-background="#f3e8ff"] { background-color: #f3e8ff; }
+mark[data-cv-background="#fef3c7"] { background-color: #fef3c7; }

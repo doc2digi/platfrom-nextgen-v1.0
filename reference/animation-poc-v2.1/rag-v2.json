@@ -1,0 +1,329 @@
+{
+  "title": "RAG · Journey of knowledge",
+  "scenes": [
+    {
+      "title": "Ingest",
+      "description": "Collect trusted external documents before answering questions.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "a",
+          "type": "Document",
+          "x": 45,
+          "y": 100,
+          "w": 150,
+          "h": 110,
+          "text": "HR policy"
+        },
+        {
+          "id": "b",
+          "type": "Document",
+          "x": 245,
+          "y": 100,
+          "w": 150,
+          "h": 110,
+          "text": "Travel policy",
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "c",
+          "type": "Document",
+          "x": 445,
+          "y": 100,
+          "w": 150,
+          "h": 110,
+          "text": "IT guide",
+          "fill": "#34d399"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Chunk",
+      "description": "Split documents into searchable passages while retaining source metadata.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "d",
+          "type": "Document",
+          "x": 55,
+          "y": 100,
+          "w": 170,
+          "h": 125,
+          "text": "HR policy"
+        },
+        {
+          "id": "f",
+          "type": "DataFlow",
+          "x": 225,
+          "y": 160,
+          "w": 0,
+          "h": 0,
+          "x2": 355,
+          "y2": 160
+        },
+        {
+          "id": "c",
+          "type": "ChunkGroup",
+          "x": 355,
+          "y": 65,
+          "w": 230,
+          "h": 220,
+          "labels": [
+            "Annual leave: 24 days",
+            "Leave approval",
+            "HR portal"
+          ],
+          "fill": "#a78bfa"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Embed",
+      "description": "An embedding model converts text into numerical vectors. Values shown are illustrative.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "d",
+          "type": "Document",
+          "x": 35,
+          "y": 110,
+          "w": 145,
+          "h": 110,
+          "text": "Leave policy"
+        },
+        {
+          "id": "f",
+          "type": "DataFlow",
+          "x": 180,
+          "y": 165,
+          "w": 0,
+          "h": 0,
+          "x2": 225,
+          "y2": 165
+        },
+        {
+          "id": "n",
+          "type": "Node",
+          "x": 225,
+          "y": 130,
+          "w": 135,
+          "h": 70,
+          "text": "Embedding model",
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "g",
+          "type": "DataFlow",
+          "x": 360,
+          "y": 165,
+          "w": 0,
+          "h": 0,
+          "x2": 405,
+          "y2": 165
+        },
+        {
+          "id": "v",
+          "type": "Vector",
+          "x": 405,
+          "y": 115,
+          "w": 200,
+          "h": 100,
+          "values": [
+            0.9,
+            0.2,
+            0.1,
+            0.4
+          ],
+          "fill": "#34d399"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Index",
+      "description": "Store vectors alongside their text and metadata.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "v",
+          "type": "Vector",
+          "x": 30,
+          "y": 120,
+          "w": 190,
+          "h": 100,
+          "values": [
+            0.9,
+            0.2,
+            0.1,
+            0.4
+          ]
+        },
+        {
+          "id": "f",
+          "type": "DataFlow",
+          "x": 220,
+          "y": 165,
+          "w": 0,
+          "h": 0,
+          "x2": 280,
+          "y2": 165
+        },
+        {
+          "id": "s",
+          "type": "VectorSpace",
+          "x": 280,
+          "y": 40,
+          "w": 330,
+          "h": 275,
+          "labels": [
+            "Leave",
+            "Travel",
+            "Security",
+            "HR portal"
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Retrieve",
+      "description": "Embed the question and rank candidate passages by similarity. The map and scores are illustrative.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "s",
+          "type": "VectorSpace",
+          "x": 20,
+          "y": 45,
+          "w": 330,
+          "h": 265,
+          "labels": [
+            "Leave",
+            "Travel",
+            "Security",
+            "HR portal"
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "b",
+          "type": "BarChart",
+          "x": 360,
+          "y": 85,
+          "w": 260,
+          "h": 180,
+          "labels": [
+            "Leave",
+            "HR portal",
+            "Travel",
+            "Security"
+          ],
+          "values": [
+            0.98,
+            0.82,
+            0.21,
+            0.1
+          ],
+          "fill": "#34d399"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Augment",
+      "description": "Combine instructions, retrieved passages and the original question.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "p",
+          "type": "PromptBuilder",
+          "x": 130,
+          "y": 70,
+          "w": 380,
+          "h": 150,
+          "labels": [
+            "Answer using evidence",
+            "HR policy: 24 paid leave days",
+            "How many leave days do I get?"
+          ],
+          "fill": "#a78bfa"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "title": "Generate",
+      "description": "The model uses supplied evidence to answer. RAG does not guarantee correctness.",
+      "duration": 6,
+      "elements": [
+        {
+          "id": "p",
+          "type": "Node",
+          "x": 15,
+          "y": 130,
+          "w": 125,
+          "h": 65,
+          "text": "Context"
+        },
+        {
+          "id": "f",
+          "type": "DataFlow",
+          "x": 140,
+          "y": 162,
+          "w": 0,
+          "h": 0,
+          "x2": 190,
+          "y2": 162
+        },
+        {
+          "id": "n",
+          "type": "NeuralNetwork",
+          "x": 190,
+          "y": 100,
+          "w": 120,
+          "h": 125,
+          "fill": "#a78bfa"
+        },
+        {
+          "id": "g",
+          "type": "DataFlow",
+          "x": 310,
+          "y": 162,
+          "w": 0,
+          "h": 0,
+          "x2": 350,
+          "y2": 162
+        },
+        {
+          "id": "a",
+          "type": "StreamingText",
+          "x": 350,
+          "y": 100,
+          "w": 275,
+          "h": 125,
+          "labels": [
+            "24 paid annual leave days",
+            "per calendar year.",
+            "Source: HR policy"
+          ],
+          "fill": "#34d399",
+          "effectDuration": 4
+        }
+      ],
+      "actions": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+[build]
+  command = "npm run build:web"
+  publish = "dist"
+
+[build.environment]
+  # firebase-admin@14 requires Node 22 or newer. Node 22 also supports its
+  # jwks-rsa -> jose module-loading path inside the serverless function.
+  NODE_VERSION = "24.16.0"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "firebase-admin"]
+
+[functions."lesson-page"]
+  included_files = ["dist/index.html"]
+
+[[redirects]]
+  from = "https://vlearn-studio.netlify.app/*"
+  to = "https://vlearn.cogverseai.com/:splat"
+  status = 301
+  force = true
+
+# Route all existing Express API endpoints through the Netlify Function.
+[[redirects]]
+  from = "/__/auth/*"
+  to = "https://vidinteract.firebaseapp.com/__/auth/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Return lesson metadata in the initial HTML for social link previews.
+[[redirects]]
+  from = "/embed/:deploymentId"
+  to = "/.netlify/functions/lesson-page/embed/:deploymentId"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/learn/:deploymentId"
+  to = "/.netlify/functions/lesson-page/app/learn/:deploymentId"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/app/org/learn/:deploymentId"
+  to = "/.netlify/functions/lesson-page/app/org/learn/:deploymentId"
+  status = 200
+  force = true
+
+# Let the client-side router handle other deep links.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+# ai-generation-background.ts is discovered as a Background Function by its suffix.
+# ai-generation-recovery.ts declares its five-minute schedule in function config.
+# Both reuse the Firebase Admin/Gemini environment configured for the API.

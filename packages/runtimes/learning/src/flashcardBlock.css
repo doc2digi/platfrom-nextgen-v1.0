@@ -1,0 +1,52 @@
+.cv-flashcard {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 22px);
+  border: 1px solid #e6e1ee;
+  border-radius: 12px;
+  background: #fff;
+  color: #2d2542;
+  overflow-wrap: anywhere;
+}
+.cv-flashcards > h3 { margin: 0 0 14px; }
+.cv-flashcards > .cv-flashcard { background: #fbfafc; }
+.cv-flashcard-status, .cv-flashcard-navigation { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.cv-flashcard-status { font-size: 13px; color: #655973; }
+.cv-flashcard-status > :first-child { text-transform: uppercase; }
+.cv-flashcard-face { display: grid; min-height: clamp(150px, 25vw, 222px); padding-block: 10px; }
+.cv-flashcard-question { display: grid; place-content: center; justify-items: center; gap: 14px; width: 100%; padding: 12px; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: center; white-space: pre-wrap; }
+.studio-learner-block .cv-flashcard-question strong { margin: 0; font-size: clamp(18px, 2.5vw, 23px); line-height: 1.25; }
+.cv-flashcard-question span { color: #62567a; font-size: 14px; }
+.cv-flashcard-question:hover { background: #f3eff8; }
+.cv-flashcard :is(.cv-flashcard-navigation, .cv-flashcard-edit-controls, .cv-flashcard-answer) button {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 6px 12px;
+  border: 1px solid #ddd6e7; border-radius: 22px; color: #504265; background: white; font-size: 13px;
+}
+.cv-flashcard button:focus-visible { outline: 2px solid #8066cf; outline-offset: 2px; }
+.cv-flashcard button:disabled { opacity: .48; cursor: default; }
+.cv-flashcard-face .cv-flashcard-answer { align-self: center; justify-self: center; max-width: 100%; text-align: center; }
+.cv-flashcard-face .cv-flashcard-answer button { margin-top: 10px; }
+.cv-flashcard-editor .cv-flashcard-answer { margin-top: 14px; padding-top: 12px; border-top: 1px solid #e6e1ee; }
+.studio-learner-block .cv-flashcard-answer > :first-child { margin-top: 0; }
+.studio-learner-block .cv-flashcard-answer > :last-child { margin-bottom: 0; }
+.studio-learner-block .cv-flashcard-answer strong { display: inline; margin: 0; font-size: inherit; }
+.cv-flashcard-editor label, .cv-flashcard-editor .cv-flashcard-label { display: block; font-size: 12px; font-weight: 700; }
+.cv-flashcard-editor :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  margin-top: 3px;
+  padding: 5px 6px;
+  field-sizing: content;
+  resize: vertical;
+  border: 1px solid #e6e1ee;
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+.cv-flashcard-edit-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block: 10px; }
+.cv-flashcard-edit-controls span { color: #655973; font-size: 13px; }
+.cv-flashcard-editor .cv-visual-paragraph { margin-top: 3px; border: 1px solid #e6e1ee; }

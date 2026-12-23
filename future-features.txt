@@ -1,0 +1,19 @@
+5 cutting-edge, innovative features designed specifically for interactive learning videos that combine multimodal AI, real-time audio, and dynamic video mechanics:
+1. 🎯 AI Adaptive Knowledge Heatmap & Dynamic Rewind ("Smart Re-lecture")
+How it works: Tracks quiz answers and confidence scores across video timestamps. If a student misses a mid-video checkpoint question, Gemini AI dynamically identifies the exact earlier segment where the concept was introduced, generates a 1-sentence micro-summary, and offers an instant "Micro-Review Rewind" button.
+Why it's unique: Video learning becomes truly self-correcting rather than linear—it acts like a personal tutor noticing when you lost focus.
+2. 🎙️ Voice-Driven Verbal Quiz Responses with AI Evaluation
+How it works: Instead of clicking multiple-choice buttons, learners press a microphone button to speak their answer naturally (e.g., "Explain why photosynthesis produces oxygen"). The app transcribes their spoken words, sends them to Gemini AI for conceptual grading, and provides instant audio feedback via Google AI Presenter Voice.
+Why it's unique: Encourages active recall, verbal articulation, and hands-free learning.
+3. 🎭 Dual AI Persona Co-Host Debates
+How it works: At key decision points or complex video concepts, two distinct AI co-host personas (e.g., "The Theoretical Physicist" vs "The Practical Engineer") appear inside the video stage and engage in a short, interactive audio debate using Google Gemini TTS. Learners can vote on who made the better argument or ask follow-up questions to either persona.
+Why it's unique: Transforms static lectures into engaging multi-perspective discussions.
+4. 🔀 "Choose-Your-Own-Depth" AI Dynamic Video Branching
+How it works: At the start or midpoint of a module, the system assesses learner background knowledge or preference and offers dynamic learning branches:
+⚡ Speed Summary Branch (for quick review)
+🔬 Deep-Dive Theory Branch (for thorough understanding)
+🛠️ Real-World Case Study Branch (for practical application)
+Why it's unique: Adapts the video timeline and pause-screen interactions dynamically to match different learning speeds.
+5. 💻 Live Interactive Code & Diagram Sandbox Overlay
+How it works: When the instructor in the video discusses code, formulas, or diagrams, an interactive code runner or interactive drag-and-drop canvas slides over the video stage. Learners can modify code, tweak variables, or arrange process steps directly on top of the video before playing the rest of the lesson.
+Why it's unique: Turns passive video watching into active, hands-on experimentation without leaving the video player.
